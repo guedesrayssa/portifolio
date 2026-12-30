@@ -349,3 +349,17 @@ html[data-effects="off"] .folio-page {position:relative; top:auto}
 .cursor-follower {position:fixed; inset:0; pointer-events:none; z-index:999; mix-blend-mode:difference}
 .cursor-follower i {position:absolute; left:-9px; top:-9px; width:18px; height:18px; background:white;
   clip-path:polygon(50% 0,60% 39%,100% 50%,60% 61%,50% 100%,40% 61%,0 50%,40% 39%); will-change:transform,opacity}
+
+/* Short monochrome scan lines, anchored to the pointer rather than the page. */
+.click-glitch {
+  position:fixed; left:0; top:0; z-index:1000; pointer-events:none;
+  width:0; height:0; mix-blend-mode:difference;
+}
+.click-glitch i {
+  position:absolute; opacity:0; height:2px; background:white;
+}
+.click-glitch i:nth-child(1) {top:-13px; left:-22px; width:34px; box-shadow:39px 0 0 -0.5px white}
+.click-glitch i:nth-child(2) {top:-7px; left:-13px; width:46px; height:4px}
+.click-glitch i:nth-child(3) {top:0; left:-46px; width:92px; height:1px}
+.click-glitch i:nth-child(4) {top:5px; left:-28px; width:45px; height:5px; background:repeating-linear-gradient(0deg,white 0 1px,transparent 1px 2px)}
+.click-glitch i:nth-child(5) {top:13px; left:-8px; width:27px}

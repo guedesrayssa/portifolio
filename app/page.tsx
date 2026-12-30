@@ -4,6 +4,7 @@ import { Footer } from "@/components/Footer";
 import { GlobalAffordances } from "@/components/GlobalAffordances";
 import { Hero } from "@/components/Hero";
 import { LanguageProvider } from "@/components/LanguageProvider";
+import { ClickGlitch } from "@/components/ClickGlitch";
 import { CursorFollower } from "@/components/CursorFollower";
 import { LocalizedSkipLink } from "@/components/LocalizedSkipLink";
 import { MotionProvider } from "@/components/MotionProvider";
@@ -41,6 +42,7 @@ export default function Home() {
         <LocalizedSkipLink />
         <GlobalAffordances />
         <CursorFollower />
+        <ClickGlitch />
         <main id="conteudo">
           <Hero />
           <About />
