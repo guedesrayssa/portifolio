@@ -1,57 +1,29 @@
 "use client";
 
+import { LuArrowDown, LuArrowUpRight } from "react-icons/lu";
 import { site } from "@/data/site";
 import { copy } from "@/data/translations";
-import { AsciiFilm } from "./AsciiFilm";
 import { useLanguage } from "./LanguageProvider";
 import { SocialLinks } from "./SocialLinks";
 
-const title = ["Rayssa Guedes", "França"] as const;
-
 export function Hero() {
   const { locale, isEnglish } = useLanguage();
-  const text = copy[locale];
-
+  const text = copy[locale].hero;
   return (
-    <section className="hero" id="inicio" aria-labelledby="hero-title">
-      <div className="hero-shell">
-        <div className="hero-lede">
-          <h1 id="hero-title" className="hero-display" aria-label={site.name}>
-            {title.map((line, lineIndex) => (
-              <span className={`hero-display-line line-${lineIndex + 1}`} key={line} aria-hidden="true">
-                {line.split("").map((letter, index) => (
-                  <span
-                    className="hero-letter"
-                    key={`${letter}-${index}`}
-                    style={{ animationDelay: `${420 + lineIndex * 220 + index * 42}ms` }}
-                  >
-                    {letter === " " ? "\u00a0" : letter}
-                  </span>
-                ))}
-              </span>
-            ))}
-          </h1>
-
-          <div className="hero-meta">
-            <p className="hero-role">{site.role}</p>
-            <p className="hero-description">{isEnglish ? "I build software and AI systems that connect data, models and interfaces to solve real problems." : "Construo sistemas de software e IA que conectam dados, modelos e interfaces para resolver problemas reais."}</p>
-            <span className="hero-rule" aria-hidden="true" />
-            <SocialLinks className="hero-socials" />
-            <div className="hero-invitations">
-              <a className="hero-cta" href="#projetos">{text.hero.projects}<span aria-hidden="true">↘</span></a>
-            </div>
-          </div>
+    <section className="cover" id="inicio" aria-labelledby="hero-title">
+      <div className="cover-inner">
+        <div className="cover-copy">
+          <h1 id="hero-title"><span>Rayssa</span> Guedes</h1>
+          <p>{site.role}</p>
+          <a className="work-link" href="#projetos">{text.projects}<LuArrowUpRight aria-hidden /></a>
         </div>
-
-        <div className="hero-figure">
-          <AsciiFilm />
-        </div>
+        <div className="specimen" aria-hidden />
       </div>
-
-      <a className="descend" href="#sobre">
-        <span>{text.hero.explore}</span>
-        <i aria-hidden="true" />
-      </a>
+      <div className="cover-foot">
+        <SocialLinks className="cover-social" />
+        <a href="#sobre"><LuArrowDown aria-hidden/>{text.explore}</a>
+        <span>São Paulo, {isEnglish ? "Brazil" : "Brasil"}</span>
+      </div>
     </section>
   );
 }

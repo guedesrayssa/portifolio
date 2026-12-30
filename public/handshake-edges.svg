@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-184 0 1104 907" fill="none">
+  <defs>
+    <linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="-184" x2="920">
+      <stop offset="0" stop-color="black"/>
+      <stop offset=".042" stop-color="black"/>
+      <stop offset=".077" stop-color="#101010"/>
+      <stop offset=".12" stop-color="#777"/>
+      <stop offset=".15" stop-color="#eee"/>
+      <stop offset=".167" stop-color="white"/>
+      <stop offset=".233" stop-color="black"/>
+      <stop offset=".773" stop-color="black"/>
+      <stop offset=".833" stop-color="white"/>
+      <stop offset=".91" stop-color="#777"/>
+      <stop offset=".964" stop-color="#101010"/>
+      <stop offset="1" stop-color="black"/>
+    </linearGradient>
+    <mask id="edges" x="-184" y="0" width="1104" height="907" maskUnits="userSpaceOnUse">
+      <path fill="url(#fade)" d="M-184 0H920V907H-184Z"/>
+    </mask>
+    <pattern id="dots" width="6.4" height="6.4" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)">
+      <circle cx="3.2" cy="3.2" r="1.5" fill="#bbb"/>
+    </pattern>
+    <pattern id="light" width="6.4" height="6.4" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)">
+      <path fill="#bbb" fill-rule="evenodd" d="M0 0H6.4V6.4H0Z M1.2 3.2a2 2 0 1 0 4 0a2 2 0 1 0-4 0"/>
+    </pattern>
+  </defs>
+  <g mask="url(#edges)">
+    <path fill="url(#dots)" d="M-184 68Q-56 124 0 152L82 195V457Q-64 369-184 337Z"/>
+    <path fill="url(#light)" d="M-184 68Q-56 124 0 152L82 195V282Q31 196 0 189Q-83 125-184 133Z"/>
+    <path fill="url(#light)" opacity=".45" d="M-184 277Q-20 330 82 444V457Q-64 369-184 337Z"/>
+    <g stroke="#ccc" stroke-width="2.4">
+      <path d="M670 235Q783 165 920 64 M670 260Q780 187 920 90 M670 290Q783 217 920 122
+               M670 322Q783 259 920 159 M670 362Q779 299 920 205 M670 409Q764 348 920 251
+               M670 455Q755 385 920 294 M670 475Q771 396 920 324 M670 492Q782 405 920 346"/>
+      <path d="M681 229Q753 271 768 416 M704 214Q785 247 800 397 M729 199Q815 235 835 378
+               M755 181Q850 210 870 354 M783 162Q885 190 904 331 M812 142Q895 158 931 252"/>
+    </g>
+  </g>
+</svg>
