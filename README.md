@@ -22,7 +22,7 @@ projects.
 
 - **Next.js 16, React 19 and TypeScript** provide the App Router, strict typing, image
   handling and generated metadata.
-- **Tailwind CSS 4 and custom CSS** define the responsive editorial layout without a UI
+- **CSS** defines the responsive editorial layout without a UI
   component library.
 - **Canvas and the Web Animations API** draw the ASCII rings and local click effect.
 - **CSS sticky positioning** keeps the skills heading and artwork in view while the
@@ -49,9 +49,9 @@ types/        shared TypeScript models
 ## Root files
 
 Configuration files such as `package.json`, `package-lock.json`, `tsconfig.json`,
-`next.config.ts`, `eslint.config.mjs` and `postcss.config.mjs` must stay at the
+`next.config.ts` and `eslint.config.mjs` must stay at the
 repository root and be committed. They define dependencies, reproducible installs,
-TypeScript, Next.js, lint and CSS processing.
+TypeScript, Next.js and linting.
 
 Only generated or local files are ignored, including `node_modules/`, `.next/`,
 `out/`, `*.tsbuildinfo`, `next-env.d.ts` and `.env.local`.

@@ -37,5 +37,7 @@ yarn-error.log*
 # original uncompressed source art, kept locally only
 /assets-source/
 
-# source font files superseded by smaller web subsets
-/app/fonts/cormorant-garamond-*.ttf
+# Local previews, source fonts and debug logs
+/Ver-portfolio.cmd
+/app/fonts/*.ttf
+/debug.log

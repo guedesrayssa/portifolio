@@ -40,14 +40,4 @@ const eslintConfig = defineConfig([
       },
     },
   },
-  {
-    // A cena do hero usa o JSX do react-three/fiber, cujos elementos e props
-    // vêm do three.js — o plugin do React não os conhece.
-    files: ["components/HeroSculptureScene.tsx"],
-    rules: {
-      "react/no-unknown-property": "off",
-    },
-  },
 ]);
-
-export default eslintConfig;
