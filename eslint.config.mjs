@@ -7,7 +7,7 @@ import reactHooks from "eslint-plugin-react-hooks";
 import globals from "globals";
 import tseslint from "typescript-eslint";
 
-const eslintConfig = defineConfig([
+export default defineConfig([
   globalIgnores([
     // plugin skills install their own sample sources here
     ".claude/**",
