@@ -24,12 +24,13 @@ const body = localFont({
 const title = "Rayssa Guedes | Software & AI Engineer";
 const description =
   "Portfolio of Rayssa Guedes, a software and AI engineer building applications that connect data, models and useful interfaces.";
-// NEXT_PUBLIC_SITE_URL wins; otherwise Vercel supplies the deployment host.
-const vercelHost =
-  process.env.VERCEL_PROJECT_PRODUCTION_URL ?? process.env.VERCEL_URL;
+
+// Keep one canonical address across preview and production aliases.
+const configuredUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
 const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ??
-  (vercelHost ? `https://${vercelHost}` : "http://localhost:3000");
+  configuredUrl && /^https?:\/\//i.test(configuredUrl) && URL.canParse(configuredUrl)
+    ? new URL(configuredUrl)
+    : new URL("https://rayssaguedes.vercel.app");
 
 export const metadata: Metadata = {
   title,
@@ -47,7 +48,7 @@ export const metadata: Metadata = {
     "Next.js",
     "Ciência da Computação",
   ],
-  metadataBase: new URL(siteUrl),
+  metadataBase: siteUrl,
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",

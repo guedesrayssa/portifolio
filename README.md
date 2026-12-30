@@ -74,7 +74,8 @@ npm run build
 
 ## Environment and deployment
 
-`NEXT_PUBLIC_SITE_URL` is optional and sets canonical and social URLs:
+`NEXT_PUBLIC_SITE_URL` accepts an absolute HTTP or HTTPS address for canonical and
+social URLs. Missing or invalid values fall back to `https://rayssaguedes.vercel.app`.
 
 ```bash
 NEXT_PUBLIC_SITE_URL=https://your-domain.com
