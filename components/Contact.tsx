@@ -3,7 +3,6 @@
 import type { FormEvent } from "react";
 import { site } from "@/data/site";
 import { copy, siteEn } from "@/data/translations";
-import { AmbientCanvas } from "./AmbientCanvas";
 import { useLanguage } from "./LanguageProvider";
 import { CorinthianCapital, LaurelFlourish, SealedLetter } from "./Ornaments";
 import { Reveal } from "./Reveal";
@@ -28,12 +27,10 @@ export function Contact() {
 
   return (
     <section className="contact dark-section" id="contato" aria-labelledby="contact-title">
-      <AmbientCanvas className="ambient-canvas" />
       <div className="contact-inner">
         <Reveal className="contact-intro">
           <CorinthianCapital className="contact-capital" />
           <SectionIndex numeral="VI" tone="dark" />
-          <SealedLetter className="contact-letter" />
           <p className="eyebrow">{text.eyebrow}</p>
           <h2 id="contact-title">{text.title}</h2>
           <p>{text.intro}</p>
@@ -59,7 +56,7 @@ export function Contact() {
               <label htmlFor="contact-message">{text.message}</label>
             </div>
             <button className="contact-submit field-wide" type="submit">
-              {text.submit} <span aria-hidden="true">↗</span>
+              {text.submit} <SealedLetter className="contact-submit-letter" />
             </button>
           </form>
         </Reveal>

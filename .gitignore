@@ -30,5 +30,12 @@ yarn-error.log*
 # vercel
 .vercel
 
+# Local browser verification artifacts
+/.playwright-cli/
+/output/playwright/
+
 # original uncompressed source art, kept locally only
 /assets-source/
+
+# source font files superseded by smaller web subsets
+/app/fonts/cormorant-garamond-*.ttf

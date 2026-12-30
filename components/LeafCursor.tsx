@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { CursorLeaf } from "./Ornaments";
+import { useEffects } from "./MotionProvider";
 
 const PETAL_POOL = 18;
 const PETAL_SPAWN_DISTANCE = 30;
@@ -22,11 +23,13 @@ type Petal = {
 };
 
 export function LeafCursor() {
+  const { effectsEnabled } = useEffects();
   const rootRef = useRef<HTMLDivElement>(null);
   const leafRef = useRef<HTMLDivElement>(null);
   const petalLayerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (!effectsEnabled) return;
     const root = rootRef.current;
     const leaf = leafRef.current;
     const petalLayer = petalLayerRef.current;
@@ -172,7 +175,7 @@ export function LeafCursor() {
       reducedMotion.removeEventListener("change", handleMediaChange);
       teardown();
     };
-  }, []);
+  }, [effectsEnabled]);
 
   return (
     <div className="leaf-cursor" ref={rootRef} aria-hidden="true">

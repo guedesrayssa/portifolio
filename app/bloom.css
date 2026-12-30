@@ -1,0 +1,56 @@
+/* The supplied ASCII animation is cropped, silent and monochrome. */
+.hero-shell { grid-template-columns: minmax(0, 1.03fr) minmax(0, 1fr); }
+.hero { background: #000; }
+.hero::before { display: none; }
+.ascii-film {
+  position: relative;
+  width: min(100%, 600px);
+  aspect-ratio: 578 / 500;
+  margin: -16px auto 0;
+}
+.ascii-film-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  -webkit-mask-image: radial-gradient(ellipse, #000 59%, transparent 86%);
+  mask-image: radial-gradient(ellipse, #000 59%, transparent 86%);
+}
+
+/* The opening repeats the same flower in etched lines, then reveals the live version. */
+.boot-veil {
+  pointer-events: none;
+  background: #090909;
+  animation: bloom-veil-away .38s .68s ease-in-out forwards;
+}
+.boot-bloom-lockup { display: grid; justify-items: center; gap: 15px; }
+.boot-bloom { display: block; width: 124px; height: 124px; overflow: visible; }
+.boot-bloom-petal {
+  transform-box: view-box;
+  transform-origin: 100px 100px;
+  animation: boot-petal-open .66s cubic-bezier(.2,.7,.2,1) both;
+}
+.boot-bloom-petal path:first-child { fill: #ffffff08; stroke: #bcbcbc; stroke-width: .8; }
+.boot-bloom-vein { stroke: #919191; stroke-width: .65; }
+.boot-bloom-core { fill: #101010; stroke: #d0d0d0; stroke-width: .9; }
+.boot-bloom-name {
+  color: #d9d9d9;
+  font-family: var(--font-display), serif;
+  font-size: clamp(.85rem, 2.5vw, 1rem);
+  letter-spacing: .025em;
+}
+@keyframes boot-petal-open {
+  from { transform: rotate(0) scale(.62); opacity: .2; }
+  to { transform: rotate(var(--petal-turn)) scale(1); opacity: 1; }
+}
+@keyframes bloom-veil-away {
+  to { opacity: 0; visibility: hidden; }
+}
+@media (max-width: 760px) {
+  .hero-shell { grid-template-columns: 1fr; }
+  .ascii-film { width: min(100%, 460px); margin: -10px auto -20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .boot-veil { animation: none; visibility: hidden; }
+  .boot-bloom-petal { animation: none; transform: rotate(var(--petal-turn)); }
+}

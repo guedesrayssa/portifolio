@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useEffects } from "./MotionProvider";
 
 type AmbientCanvasProps = {
   tone?: "dark" | "light";
@@ -39,6 +40,7 @@ function seededParticles(count: number): Particle[] {
 }
 
 export function AmbientCanvas({ tone = "dark", density = 52, className }: AmbientCanvasProps) {
+  const { effectsEnabled } = useEffects();
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -67,13 +69,13 @@ export function AmbientCanvas({ tone = "dark", density = 52, className }: Ambien
       context.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
 
-    const ink = tone === "dark" ? "197, 160, 89" : "16, 16, 16";
+    const ink = tone === "dark" ? "185, 185, 185" : "16, 16, 16";
     const glow = tone === "dark" ? "242, 242, 242" : "16, 16, 16";
 
     const render = (time = 0) => {
       const delta = previous ? Math.min(time - previous, 48) : 16.7;
       previous = time;
-      if (!reducedMotion.matches) elapsed += delta;
+      if (!reducedMotion.matches && effectsEnabled) elapsed += delta;
 
       context.clearRect(0, 0, width, height);
 
@@ -105,7 +107,7 @@ export function AmbientCanvas({ tone = "dark", density = 52, className }: Ambien
         }
       }
 
-      if (!reducedMotion.matches && visible) {
+      if (!reducedMotion.matches && visible && effectsEnabled) {
         frame = window.requestAnimationFrame(render);
       }
     };
@@ -139,7 +141,7 @@ export function AmbientCanvas({ tone = "dark", density = 52, className }: Ambien
       visibilityObserver.disconnect();
       reducedMotion.removeEventListener("change", handleMotionChange);
     };
-  }, [density, tone]);
+  }, [density, tone, effectsEnabled]);
 
   return <canvas ref={canvasRef} className={className} aria-hidden="true" />;
 }

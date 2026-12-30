@@ -1,41 +1,22 @@
-"use client";
+import type { CSSProperties } from "react";
 
-import { useEffect, useState } from "react";
-import { MeanderDivider } from "./Ornaments";
+const turns = Array.from({ length: 7 }, (_, index) => `${index * 360 / 7}deg`);
 
-/* Black veil held over the page until the first paint settles. The fade is driven by CSS
-   so the site still appears if this script never runs; the effect only shortens the wait. */
 export function BootVeil() {
-  const [ready, setReady] = useState(false);
-
-  useEffect(() => {
-    const finish = () => {
-      window.setTimeout(() => {
-        setReady(true);
-        document.documentElement.classList.remove("is-booting");
-      }, 160);
-    };
-
-    document.documentElement.classList.add("is-booting");
-
-    if (document.readyState === "complete") {
-      finish();
-      return () => document.documentElement.classList.remove("is-booting");
-    }
-
-    window.addEventListener("load", finish);
-    return () => {
-      window.removeEventListener("load", finish);
-      document.documentElement.classList.remove("is-booting");
-    };
-  }, []);
-
   return (
-    <div className={`boot-veil${ready ? " is-ready" : ""}`} aria-hidden="true">
-      <div className="boot-mark">
-        <MeanderDivider className="boot-meander" />
-        <span className="boot-name">RGF</span>
-        <i className="boot-bar" />
+    <div className="boot-veil" aria-hidden="true">
+      <div className="boot-bloom-lockup">
+        <svg className="boot-bloom" viewBox="0 0 200 200" fill="none">
+          {turns.map((turn, index) => (
+            <g className="boot-bloom-petal" key={index} style={{ "--petal-turn": turn } as CSSProperties}>
+              <path d="M100 97C71 69 65 36 100 15c35 21 29 54 0 82Z" />
+              <path d="M100 93V22" className="boot-bloom-vein" />
+            </g>
+          ))}
+          <circle cx="100" cy="100" r="10" className="boot-bloom-core" />
+          <circle cx="100" cy="100" r="2" fill="#d4d4d4" />
+        </svg>
+        <span className="boot-bloom-name">Rayssa Guedes França</span>
       </div>
     </div>
   );

@@ -3,7 +3,7 @@
 import { education } from "@/data/education";
 import { experiences } from "@/data/experiences";
 import { copy, educationEn, experiencesEn } from "@/data/translations";
-import { LaurelFlourish, ScholarMark } from "./Ornaments";
+import { LaurelFlourish, ScholarMark, OrbitEmblem } from "./Ornaments";
 import { Reveal } from "./Reveal";
 import { SectionIndex } from "./SectionIndex";
 import { TagList } from "./TagList";
@@ -19,29 +19,24 @@ export function Trajectory() {
     <section className="chronicles paper-section" id="trajetoria" aria-labelledby="chronicles-title">
       <div className="chronicles-container">
         <Reveal className="editorial-heading editorial-heading-dark">
-          <SectionIndex numeral="II" />
-          <p className="eyebrow">{text.eyebrow}</p>
+          <OrbitEmblem className="trajectory-emblem" />
+          <SectionIndex numeral="V" />
           <h2 id="chronicles-title">{text.title}</h2>
           <LaurelFlourish className="laurel-flourish" />
         </Reveal>
 
         <div className="chronicle-line">
-          <div className="timeline-pilaster" aria-hidden="true">
-            <span className="timeline-cap" />
-            <span className="timeline-shaft" />
-            <span className="timeline-base" />
-          </div>
           <ol className="chronicle-list">
             {entries.map((experience, index) => (
               <li key={`${experience.title}-${experience.period}`}>
-                <Reveal delay={Math.min(index * 0.06, 0.24)} direction="right">
+                <Reveal delay={Math.min(index * 0.04, 0.12)}>
                   <article className="chronicle-entry">
                     <header>
-                      <h3>{experience.title}</h3>
+                      <h3>{experience.company}</h3>
                       <time>{experience.period}</time>
                     </header>
                     {experience.company ? (
-                      <p className="chronicle-company">{experience.company}</p>
+                      <p className="chronicle-company">{experience.title}</p>
                     ) : null}
                     <ul className="chronicle-bullets">
                       {experience.bullets.map((bullet) => (

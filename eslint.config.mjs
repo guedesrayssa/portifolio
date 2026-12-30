@@ -16,6 +16,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    ".playwright-cli/**",
+    "output/playwright/**",
   ]),
   eslint.configs.recommended,
   ...tseslint.configs.recommended,
@@ -36,6 +38,14 @@ const eslintConfig = defineConfig([
       react: {
         version: "detect",
       },
+    },
+  },
+  {
+    // A cena do hero usa o JSX do react-three/fiber, cujos elementos e props
+    // vêm do three.js — o plugin do React não os conhece.
+    files: ["components/HeroSculptureScene.tsx"],
+    rules: {
+      "react/no-unknown-property": "off",
     },
   },
 ]);

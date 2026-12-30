@@ -1,22 +1,19 @@
 "use client";
 
-import Image from "next/image";
 import { site } from "@/data/site";
 import { copy } from "@/data/translations";
-import { AmbientCanvas } from "./AmbientCanvas";
+import { AsciiFilm } from "./AsciiFilm";
 import { useLanguage } from "./LanguageProvider";
 import { SocialLinks } from "./SocialLinks";
 
-const title = ["RAYSSA GUEDES", "FRANÇA"] as const;
+const title = ["Rayssa Guedes", "França"] as const;
 
 export function Hero() {
-  const { locale } = useLanguage();
+  const { locale, isEnglish } = useLanguage();
   const text = copy[locale];
 
   return (
     <section className="hero" id="inicio" aria-labelledby="hero-title">
-      <AmbientCanvas className="ambient-canvas" />
-
       <div className="hero-shell">
         <div className="hero-lede">
           <h1 id="hero-title" className="hero-display" aria-label={site.name}>
@@ -37,24 +34,17 @@ export function Hero() {
 
           <div className="hero-meta">
             <p className="hero-role">{site.role}</p>
+            <p className="hero-description">{isEnglish ? "I build software and AI systems that connect data, models and interfaces to solve real problems." : "Construo sistemas de software e IA que conectam dados, modelos e interfaces para resolver problemas reais."}</p>
             <span className="hero-rule" aria-hidden="true" />
             <SocialLinks className="hero-socials" />
-            <a className="hero-cta" href="#projetos">
-              {text.hero.projects}
-            </a>
+            <div className="hero-invitations">
+              <a className="hero-cta" href="#projetos">{text.hero.projects}<span aria-hidden="true">↘</span></a>
+            </div>
           </div>
         </div>
 
-        <div className="hero-figure" aria-hidden="true">
-          <Image
-            className="hero-art"
-            src="/arte-classica.png"
-            alt=""
-            width={1024}
-            height={1536}
-            sizes="(max-width: 1050px) 82vw, 46vw"
-            priority
-          />
+        <div className="hero-figure">
+          <AsciiFilm />
         </div>
       </div>
 

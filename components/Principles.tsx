@@ -6,10 +6,12 @@ import { copy, maximsEn } from "@/data/translations";
 import { useLanguage } from "./LanguageProvider";
 import { LaurelFlourish, OrbitEmblem } from "./Ornaments";
 import { SectionIndex } from "./SectionIndex";
+import { useEffects } from "./MotionProvider";
 
 export function Principles() {
   const { locale, isEnglish } = useLanguage();
   const text = copy[locale].principle;
+  const { effectsEnabled } = useEffects();
   const entries = isEnglish ? maximsEn : maxims;
   const sectionRef = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
@@ -35,12 +37,12 @@ export function Principles() {
   }, []);
 
   useEffect(() => {
-    if (reducedMotion || !visible) return;
+    if (reducedMotion || !visible || !effectsEnabled) return;
     const interval = window.setInterval(() => {
       if (!document.hidden) setActive((current) => (current + 1) % entries.length);
     }, 4000);
     return () => window.clearInterval(interval);
-  }, [entries.length, reducedMotion, visible]);
+  }, [entries.length, reducedMotion, visible, effectsEnabled]);
 
   const maxim = entries[active];
 
@@ -52,7 +54,7 @@ export function Principles() {
       ref={sectionRef}
     >
       <div className="principle-stage">
-        <SectionIndex numeral="V" />
+        <SectionIndex numeral="IV" />
         <p className="principle-ordinal">
           0{active + 1} <span>/</span> 0{entries.length}
         </p>

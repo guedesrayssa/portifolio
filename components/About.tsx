@@ -25,14 +25,9 @@ export function About() {
                 fill
                 sizes="(max-width: 899px) 82vw, 430px"
               />
-              <span className="about-portrait-line" aria-hidden="true" />
             </div>
-            {/* Etiqueta de museu: o título original é corrigido à mão, como numa
-                ficha de acervo em que o retratado foi identificado depois. */}
             <figcaption className="about-portrait-caption">
-              {text.portraitCaptionPrefix}{" "}
-              <del>{text.portraitCaptionStruck}</del>{" "}
-              <ins>{text.portraitCaptionName}</ins>
+              {text.portraitCaptionName}
             </figcaption>
           </figure>
         </Reveal>
