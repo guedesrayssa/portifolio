@@ -1,39 +1,19 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import "./globals.css";
-import "./nocturne.css";
-import "./book.css";
-import "./refinement.css";
-import "./identity.css";
-import "./finishing.css";
-import "./bloom.css";
-import "./scroll-reveal.css";
+
+import "./base.css";
+import "./filigree.css";
+import "./simulations.css";
 
 const literary = localFont({
   variable: "--font-literary",
   src: [
-    { path: "./fonts/cormorant-garamond-400.woff2", weight: "400", style: "normal" },
-    { path: "./fonts/cormorant-garamond-italic.woff2", weight: "400", style: "italic" },
+    { path: "./fonts/InstrumentSerif-Regular.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/InstrumentSerif-Italic.woff2", weight: "400", style: "italic" },
   ],
-  display: "swap",
 });
-
-const display = localFont({
-  variable: "--font-display",
-  src: [
-    { path: "./fonts/cinzel-decorative-400-latin.woff2", weight: "400", style: "normal" },
-    { path: "./fonts/cinzel-decorative-700-latin.woff2", weight: "700", style: "normal" },
-  ],
-  display: "swap",
-});
-
-const editorial = localFont({
-  variable: "--font-editorial",
-  src: "./fonts/cinzel-latin.woff2",
-  weight: "400 900",
-  display: "swap",
-});
-
+const tech = localFont({ variable: "--tech", src: "./fonts/Tektur-Medium.woff2", weight: "500" });
+const mono = localFont({ variable: "--mono", src: "./fonts/DMMono-Regular.woff2" });
 const body = localFont({
   variable: "--font-body",
   src: "./fonts/inter-latin.woff2",
@@ -41,9 +21,9 @@ const body = localFont({
   display: "swap",
 });
 
-const title = "Rayssa Guedes França | Software & AI Engineer";
+const title = "Rayssa Guedes | Software & AI Engineer";
 const description =
-  "Portfolio of Rayssa Guedes França, a software and AI engineer building applications that connect data, models and useful interfaces.";
+  "Portfolio of Rayssa Guedes, a software and AI engineer building applications that connect data, models and useful interfaces.";
 // NEXT_PUBLIC_SITE_URL wins; otherwise Vercel supplies the deployment host.
 const vercelHost =
   process.env.VERCEL_PROJECT_PRODUCTION_URL ?? process.env.VERCEL_URL;
@@ -54,11 +34,11 @@ const siteUrl =
 export const metadata: Metadata = {
   title,
   description,
-  applicationName: "Portfólio de Rayssa Guedes França",
-  authors: [{ name: "Rayssa Guedes França" }],
-  creator: "Rayssa Guedes França",
+  applicationName: "Portfólio de Rayssa Guedes",
+  authors: [{ name: "Rayssa Guedes" }],
+  creator: "Rayssa Guedes",
   keywords: [
-    "Rayssa Guedes França",
+    "Rayssa Guedes",
     "Software Engineer",
     "AI Engineer",
     "Engenheira de Software",
@@ -75,7 +55,7 @@ export const metadata: Metadata = {
     alternateLocale: "pt_BR",
     title,
     description,
-    siteName: "Rayssa Guedes França",
+    siteName: "Rayssa Guedes",
     url: siteUrl,
   },
   twitter: {
@@ -99,7 +79,11 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body className={`${display.variable} ${editorial.variable} ${body.variable} ${literary.variable}`}>
+      <head>
+        <link rel="preload" as="image" href="/handshake.jpg" fetchPriority="high" />
+        <link rel="preload" as="image" href="/rayssa-script.webp" />
+      </head>
+      <body className={`${tech.variable} ${mono.variable} ${body.variable} ${literary.variable}`}>
         {children}
       </body>
     </html>
