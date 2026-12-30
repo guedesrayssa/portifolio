@@ -1,0 +1,355 @@
+body {
+  --font-display: var(--font-literary);
+  --font-editorial: var(--font-body);
+  --edge: max(5vw, (100vw - 1390px)/2);
+}
+
+body .site-header {
+  top:0; width:100%; height:76px; padding:0 var(--edge);
+  background:#080808e8; border:0; border-bottom:1px solid #ffffff26; border-radius:0; box-shadow:none;
+}
+body .site-wordmark { gap:7px; font:italic 400 36px var(--font-literary); letter-spacing:-.03em; color:white }
+body .site-navigation { gap:clamp(22px,3.1vw,62px) }
+body .site-navigation a { color:#ddd; font-size:13px }
+body .site-actions { gap:10px }
+body .site-contact { border-radius:0; background:transparent; color:white; border-color:#ffffff80; font-size:13px; display:flex; gap:22px }
+body .site-contact::after { content:"↗"; font-size:16px }
+body .site-contact:hover, .work-link:hover { background:white; color:#070707 }
+.cover { position:relative; isolation:isolate; display:grid; grid-template-rows:1fr auto; min-height:max(100svh,690px); background:#080808; padding:76px var(--edge) 0; color:#f5f5f5; overflow:clip }
+.cover-inner { width:100%; margin:auto; display:grid; grid-template-columns:48% 52%; align-items:center }
+.cover-copy { padding-left:3vw; z-index:1; width:max-content }
+.cover h1 { font:400 min(7.9vw,122px)/1.05 var(--font-literary); color:#fafafa; letter-spacing:-.052em; margin:0; white-space:nowrap }
+.cover h1 span { display:block; width:4.27em; aspect-ratio:2.27; color:transparent; background:url(/rayssa-script.webp) no-repeat center/contain; margin:0 0 -.18em -.12em }
+.cover-copy p { font:400 clamp(13px,1.3vw,21px)/1.5 var(--mono); letter-spacing:.035em; margin:28px 0 34px; color:#ddd }
+.work-link { display:inline-flex; align-items:center; justify-content:space-between; gap:42px; font-size:14px; padding:15px 22px; border:1px solid #aaa; transition:color .24s,background .24s }
+.work-link svg { font-size:20px }
+/* Artwork supplied by Rayssa, original pin 166844361191882836. */
+.specimen {
+  width:min(100%, max(405px, calc((100svh - 208px)*.8115)), 690px);
+  aspect-ratio:736/907;
+  justify-self:center;
+  position:relative;
+  filter:grayscale(1);
+  mix-blend-mode:screen;
+  pointer-events:none;
+}
+.specimen::before,.specimen::after {
+  content:""; position:absolute; inset:0;
+}
+.specimen::before {
+  background:url(/handshake.jpg) center / contain no-repeat;
+  mask-image:
+    linear-gradient(90deg, transparent, #000 10%, #000 91%, transparent),
+    linear-gradient(transparent, #0002 5%, #000 17%, #000 78%, #0004 90%, transparent);
+  mask-composite:intersect;
+}
+/* Continue the wrist patterns past both sides of the 736px artwork. */
+.specimen::after {
+  inset-inline:-25%;
+  background:url(/handshake-edges.svg) center / 100% 100% no-repeat;
+}
+.cover-foot { display:flex; align-items:center; justify-content:space-between; padding:26px 0 30px; border-top:1px solid #ffffff30; color:#ccc; font:12px var(--mono) }
+.cover-foot > a { display:flex; align-items:center; gap:10px; font:inherit }
+.cover-foot > a svg { font-size:17px }
+.cover .cover-social { display:flex; gap:22px; margin:0 }
+.cover .cover-social a { color:white; width:22px; height:24px; padding:0; border:none; background:none }
+.cover .cover-social svg { width:19px; height:19px }
+.cover .cover-social a:last-child { display:none }
+@media (max-width:850px) {
+  body .site-header { height:64px; grid-template-columns:1fr auto }
+  body .site-navigation { display:none }
+  body .site-actions .site-menu-toggle { display:grid }
+  body .site-mobile-navigation { top:100% }
+  .cover { padding-top:64px; min-height:max(100svh,565px) }
+  .cover-copy { padding-left:0 }
+}
+@media (max-width:680px) {
+  .cover-inner { display:flex; flex-direction:column-reverse; padding:18px 0 30px }
+  .specimen { width:min(78vw,34svh); margin:0 auto 24px }
+  .cover-copy { text-align:center }
+  .cover h1 { font-size:min(16vw,80px) }
+  .cover h1 span { margin:0 auto -.16em }
+  .cover-copy p { margin:18px 0 22px; font-size:14px }
+  .cover-foot { padding:18px 0; font-size:11px }
+  .cover-foot > span,body .site-contact { display:none }
+  .work-link { padding:12px 20px }
+}
+
+/* Chapter titles and lettering */
+.chapter,.portrait-spread figcaption,.scene-masthead,.folio-client,.contact-notes {
+  display:flex; align-items:center; justify-content:space-between; gap:18px;
+  font:12px/1.4 var(--mono); text-transform:uppercase; letter-spacing:.07em
+}
+
+.sigil {width:clamp(66px,9vw,158px); flex:none}
+
+.cover .cover-inner {padding:2vh 0}
+.archive::before,.contact::before {
+  content:""; position:absolute; pointer-events:none; inset:0; z-index:-1;
+  background:linear-gradient(90deg,#ffffff18 1px,transparent 1px),linear-gradient(#ffffff18 1px,transparent 1px); background-size:56px 56px; mask-image:radial-gradient(ellipse at 76% 45%,black,transparent 68%)
+}
+.cover-copy p {font-family:var(--tech); letter-spacing:.04em}
+.cover .work-link {font-family:var(--mono); background:#eee; color:#080808; clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%)}
+.cover .work-link:hover {background:#bcbcbc; text-decoration:none}
+.profile,.toolset,.archive,.path,.contact {padding:clamp(54px,7vw,126px) var(--edge); position:relative; isolation:isolate}
+.profile,.archive {background:#e7e7e7; color:#101010}
+.chapter {border-block:1px solid currentColor; display:grid; grid-template-columns:auto 1fr auto; gap:3.5vw; margin-bottom:clamp(40px,6vw,100px); position:relative}
+
+.chapter h2 {font:500 clamp(54px,7.9vw,130px)/1.04 var(--tech); text-transform:none; letter-spacing:-.075em; padding:.16em 0 .23em}
+.chapter>span:first-child {white-space:nowrap; font-size:clamp(10px,.9vw,15px)}
+.chapter .sigil {margin-right:2vw}
+.chapter h2::after {content:""; display:inline-block; width:.58em; height:.58em; margin-left:.27em; background:repeating-linear-gradient(120deg,currentColor 0 1px,transparent 1px 5px)}
+.portrait-spread {display:grid; grid-template-columns:43% 49%; gap:8%; align-items:center; padding:3vw 2vw}
+.profile {overflow:clip}
+.portrait-spread figure {width:83%; margin:auto; position:relative}
+.portrait {position:relative; aspect-ratio:4/5; clip-path:polygon(10% 0,100% 0,100% 90%,90% 100%,0 100%,0 10%)}
+.portrait img {object-fit:cover; object-position:50% 30%; filter:grayscale(1) contrast(1.12)}
+.portrait-spread figcaption {position:relative; font-size:11px; margin-top:18px; background:#e7e7e7; padding:4px 0; letter-spacing:0}
+.bio {position:relative}
+.bio p:first-child,.contact-intro p {font:400 clamp(38px,3.8vw,66px)/1.04 var(--font-literary); letter-spacing:-.028em; text-wrap:balance}
+.bio p:first-child {font-size:clamp(32px,3.1vw,52px)}
+.bio p+p,.history p,.folio-description {max-width:57ch; font-size:clamp(16px,1.23vw,20px); line-height:1.65; margin-top:1.15em}
+.signature {width:clamp(145px,15vw,248px); aspect-ratio:2.27; margin:26px 2% 0 auto; background:url(/rayssa-script.webp) center/contain no-repeat; filter:invert(1); rotate:-9deg}
+
+/* Both columns use the same scroll container. The frame releases at the last group. */
+.toolset {
+  --nav-height:76px;
+  --title-height:clamp(78px,min(11.5vw,18svh),178px);
+  --rings-width:45%;
+  --column-gap:6%;
+  background:#080808;
+  padding-block:0;
+}
+.lab {
+  display:grid;
+  grid-template-columns:var(--rings-width) minmax(0,1fr);
+  column-gap:var(--column-gap);
+  align-items:start;
+}
+.skills-frame {
+  grid-area:1 / 1 / 2 / -1;
+  position:sticky;
+  top:var(--nav-height);
+  height:calc(100svh - var(--nav-height));
+  display:grid;
+  grid-template-rows:var(--title-height) minmax(0,1fr);
+  z-index:2;
+  pointer-events:none;
+}
+.skills-frame .chapter {
+  background:#080808;
+  margin:0;
+  border-top:0;
+  box-shadow:0 -2px #080808;
+  animation:none;
+}
+.skills-frame .chapter h2 {font-size:min(7.9vw,calc(var(--title-height) * .7));padding:0 0 .07em}
+.skills-frame .chapter::after {
+  content:""; position:absolute; top:calc(100% + 1px); left:0; right:0;
+  height:24px; background:linear-gradient(#080808,transparent);
+}
+.ascii-rings {
+  width:var(--rings-width);
+  min-height:0;
+  height:100%;
+  display:grid;
+  place-items:center;
+  container-type:size;
+}
+.ascii-rings canvas {
+  display:block;
+  width:min(94cqw,92cqh);
+  height:auto;
+  aspect-ratio:1;
+}
+.disciplines {grid-area:1 / 2; padding:calc(var(--title-height) + 1.8rem) 0 clamp(48px,9svh,110px)}
+.disciplines>div:first-child {border:0}
+.disciplines>div {padding:24px 0 42px; border-top:var(--hair)}
+.disciplines h3,.history-index h3 {font:italic 400 clamp(50px,5vw,82px)/1.1 var(--font-literary); letter-spacing:-.03em}
+.disciplines ul,.tag-list {display:flex; flex-wrap:wrap; gap:9px 25px; margin-top:22px}
+.disciplines li {display:flex; gap:10px; align-items:center; padding:7px 0; font:clamp(14px,1.1vw,18px) var(--mono)}
+.disciplines svg {font-size:22px; flex:none}
+@media(max-width:850px) {
+  .toolset {--nav-height:64px}
+}
+@media(max-width:760px) {
+  .toolset {--rings-width:34%; --column-gap:4%; --title-height:clamp(68px,14vw,94px)}
+  .skills-frame .chapter {grid-template-columns:auto 1fr auto}
+  .skills-frame .chapter>span:first-child {position:static}
+  .skills-frame .chapter h2 {font-size:clamp(32px,10vw,54px)}
+  .disciplines {padding-top:calc(var(--title-height) + 8px)}
+  .ascii-rings {width:calc(var(--rings-width) + 5%); margin-left:-3%}
+  .toolset .disciplines h3 {font-size:clamp(31px,8.8vw,46px)}
+  .disciplines li {font-size:clamp(12px,3.3vw,15px); gap:8px}
+  .disciplines svg {font-size:19px}
+}
+@media(max-height:480px) {
+  .toolset {--title-height:62px}
+  .skills-frame .chapter h2 {font-size:35px}
+  .skills-frame .sigil {width:72px}
+}
+.archive::before {filter:invert(1); mask-image:none}
+.folio-page {display:grid; grid-template-columns:54% 1fr; gap:4vw; align-items:center; padding:clamp(26px,3.5vw,64px); border:1px solid #333; background:#efefef; position:relative}
+.folio-page+.folio-page {margin-top:36px}
+.folio-page:nth-child(odd) {background:#cdcdcd; grid-template-columns:1fr 54%}
+.folio-page:nth-child(odd) .project-scene {order:2}
+
+.folio-client {font-size:11px; gap:12px; padding-bottom:14px; border-bottom:1px solid #888; letter-spacing:0}
+.folio-client b {font:500 26px var(--tech)}
+.folio-client time {margin-left:auto}
+.folio-copy h3 {font:400 clamp(48px,5.7vw,98px)/1 var(--font-literary); letter-spacing:-.04em; margin:22px 0 14px}
+.folio-subtitle {font:500 clamp(17px,1.5vw,24px)/1.26 var(--tech)}
+.tag-list {font:12px var(--mono); gap:8px 12px}
+.tag-list li::before {content:"/ "; opacity:.55}
+.folio-code {display:inline-flex; align-items:center; gap:12px; margin-top:25px; border-bottom:1px solid; padding-bottom:7px; font:14px var(--mono)}
+.folio-code:hover {text-decoration:none; opacity:.65}
+.history {display:grid; grid-template-columns:34% 1fr; gap:7%; margin-top:6vw}
+.history-index {position:sticky; top:120px; align-self:start; text-align:center}
+.history ol {border-left:var(--hair)}
+.history li {padding:0 0 clamp(50px,6vw,104px) clamp(30px,5vw,85px); position:relative}
+.history li:last-child {padding-bottom:20px}
+.history li::before {content:"✦"; position:absolute; left:-13px; top:-4px; font:32px/1 var(--font-literary); background:#080808}
+.history li span {font:13px var(--mono); color:#c4c4c4}
+.history h4 {font:500 clamp(30px,3.2vw,56px)/1.12 var(--tech); letter-spacing:-.045em; margin:14px 0}
+.history strong {font:italic 400 clamp(25px,2.2vw,38px)/1.15 var(--font-literary)}
+.history p {color:#ccc}
+.history p+p {margin-top:.65em}
+.contact {border-top:var(--hair); overflow:clip}
+.contact-inner {display:grid; grid-template-columns:40% 1fr; gap:4vw 9%; align-items:center}
+.contact-intro {position:relative; isolation:isolate}
+.contact-intro a {display:inline-block; font:clamp(14px,1.25vw,20px) var(--mono); margin-top:30px}
+.contact-form {display:grid; grid-template-columns:1fr 1fr; gap:26px}
+.floating-field {display:flex; flex-direction:column-reverse; min-width:0; gap:8px}
+.floating-field label {font:13px var(--mono)}
+.floating-field input,.floating-field textarea {width:100%; border-bottom:1px solid #888; padding:8px 0; resize:vertical}
+.field-wide,.contact-notes {grid-column:1/-1}
+.contact-submit {display:flex; justify-content:space-between; align-items:center; padding:16px 22px; background:#eee; color:black; font:17px var(--tech)}
+.contact-submit:hover {background:#bbb}
+.footer {background:#e7e7e7; color:black}
+.footer-inner {display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:26px; padding:36px var(--edge)}
+.footer-signature {gap:16px; font:30px var(--font-literary)}
+.footer-copy {font:11px/1.6 var(--mono); max-width:46ch}
+
+/* Scroll follows the viewport; no wheel interception or forced paging. */
+@media(prefers-reduced-motion:no-preference){
+  .reveal-armed {opacity:0; translate:0 25px}
+  .reveal-seen {animation:unfold .8s var(--editorial-ease) var(--reveal-delay) both}
+  @supports (animation-timeline:view()) {
+    .chapter {animation:open-rule linear both; animation-timeline:view(); animation-range:entry 0% entry 100%}
+    .portrait img {animation:closeup linear both; animation-timeline:view(); animation-range:cover}
+    .cover-inner {view-timeline:--cover}
+    .cover-copy {animation:drift linear both; animation-timeline:--cover; animation-range:exit 0% exit 100%}
+
+    .folio-page {animation:sheet linear both; animation-timeline:view(); animation-range:entry 0% entry 65%}
+  }
+  @media(min-width:1020px) and (min-height:830px) {
+    .folio-page {position:sticky; top:80px; box-shadow:0 -20px 30px #0001}
+    .archive:has(:focus-visible) .folio-page {position:relative; top:0}
+  }
+}
+@keyframes unfold {from{opacity:0; translate:0 26px}to{opacity:1; translate:0 0}}
+
+@keyframes closeup {from{transform:scale(1.18) translateY(-6%)}to{transform:scale(1.1) translateY(4%)}}
+@keyframes open-rule {from {clip-path:inset(-26px 85% -26px 0)}to{clip-path:inset(-26px)}}
+@keyframes drift {to {translate:-18% 0; opacity:0}}
+@keyframes sheet {from {scale:.91; rotate:-2deg}to{scale:1; rotate:0deg}}
+html[data-effects="off"] * {animation:none!important; transition:none!important}
+html[data-effects="off"] .reveal-armed {opacity:1; translate:none}
+html[data-effects="off"] .folio-page {position:relative; top:auto}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after {animation:none!important; transition:none!important}
+}
+@media(max-width:1019px){
+  .archive .folio-page {grid-template-columns:1fr; padding:clamp(18px,5vw,46px); gap:25px}
+  .folio-page:nth-child(odd) .project-scene {order:0}
+  .folio-description {max-width:none}
+
+.history-index {text-align:left}
+  .portrait-spread figcaption {flex-wrap:wrap; gap:6px}
+}
+@media(max-width:760px) {
+  .chapter {gap:15px; grid-template-columns:1fr auto; margin-bottom:38px}
+  .chapter h2 {font-size:clamp(29px,9.2vw,62px); padding:.45em 0 .52em}
+  .chapter h2::after {display:none}
+  .chapter>span:first-child {position:absolute; top:-22px; left:6px}
+  .chapter .sigil {width:clamp(40px,14vw,70px); margin:0}
+  .portrait-spread,.history,.contact-inner {grid-template-columns:1fr; gap:38px}
+  .portrait-spread {padding:6vw 0 0}
+  .portrait-spread figure {width:min(78%,390px)}
+  .portrait-spread figcaption {font-size:10px}
+  .history-index {position:relative; top:0}
+  .history-index {display:flex; align-items:center; justify-content:space-between; gap:12px}
+  .history {margin-top:42px; gap:22px}
+  .history-index h3 {font-size:clamp(37px,11vw,62px)}
+  .history ol {margin-left:11px}
+  .history li {padding-left:22px}
+  .history li span {font-size:11px}
+  .history h4 {font-size:clamp(25px,7vw,38px)}
+  .disciplines>div {padding-block:18px 25px}
+  .disciplines h3 {font-size:42px}
+  .disciplines ul {margin-top:12px; gap:5px 18px}
+  .path,.profile,.archive,.contact {padding-block:62px}
+  .contact-form {grid-template-columns:1fr}
+  .contact-notes {flex-wrap:wrap; font-size:10px}
+  .contact .chapter h2 {font-size:8vw}
+  .footer-inner {flex-direction:column; text-align:center; gap:14px}
+  .footer-copy {max-width:32ch}
+}
+@media(max-width:680px) {
+
+  .folio-client {font-size:10px; gap:8px}
+  .folio-client b {font-size:18px}
+  .folio-page .tag-list {font-size:11px}
+  .folio-copy h3 {margin-top:15px}
+  .archive .folio-page {padding:22px 12px}
+  .folio-page .folio-copy {padding-inline:4px}
+  .scroll-top {right:8px; bottom:8px; width:36px; height:36px}
+}
+
+.contact .chapter h2::after {display:none}
+
+@media (min-width:761px) and (max-width:1020px) {
+  .contact .chapter h2 {font-size:6.7vw}
+  .chapter h2 {font-size:7vw}
+}
+@media (max-width:420px) {
+  .contact .chapter h2 {font-size:7.25vw}
+
+  .site-actions button {width:32px}
+  .cover h1 {letter-spacing:-.035em}
+}
+@media (max-width:680px) {
+  .scroll-top {right:3px; width:32px; height:32px}
+}
+
+/* Frosted project folder */
+.sigil {height:auto}
+.site-wordmark .sigil, .footer-signature .sigil {width:54px}
+.site-wordmark span {line-height:1; padding-bottom:7px}
+.site-wordmark:hover {text-decoration:none}
+
+.glass-folder {
+  position:relative; width:clamp(48px,7.8vw,132px); aspect-ratio:1.32; margin-right:2.5vw;
+  filter:drop-shadow(0 6px 5px #0003); transform:rotate(-5deg)
+}
+.glass-folder::before,.glass-folder::after {
+  content:""; position:absolute; border:1px solid #fff9; border-radius:12% / 15%;
+  box-shadow:inset 2px 2px 5px #fffc, inset -2px -3px 6px #1114
+}
+.glass-folder::before {
+  inset:0 6% 4% 0; clip-path:polygon(0 0,36% 0,46% 14%,100% 14%,100% 100%,0 100%);
+  background:linear-gradient(135deg,#bcbcbc,#444 52%,#999)
+}
+.glass-folder::after {
+  inset:25% 0 0 5%; transform:skewX(-11deg); backdrop-filter:blur(5px);
+  background:linear-gradient(135deg,#ffffffac,#ffffff35 42%,#d0d0d060 70%,#ffffffae);
+  border-top-color:#fff
+}
+@media(max-width:760px) {
+  .site-wordmark .sigil {width:45px}
+  .glass-folder {margin-right:4px}
+}
+
+.cursor-follower {position:fixed; inset:0; pointer-events:none; z-index:999; mix-blend-mode:difference}
+.cursor-follower i {position:absolute; left:-9px; top:-9px; width:18px; height:18px; background:white;
+  clip-path:polygon(50% 0,60% 39%,100% 50%,60% 61%,50% 100%,40% 61%,0 50%,40% 39%); will-change:transform,opacity}

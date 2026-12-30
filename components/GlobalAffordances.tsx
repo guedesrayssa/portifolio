@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { LuMenu, LuX } from "react-icons/lu";
+import { LuMenu, LuX, LuPause, LuPlay } from "react-icons/lu";
 import { copy } from "@/data/translations";
 import { useLanguage } from "./LanguageProvider";
 
 import { useEffects } from "./MotionProvider";
-import { MementoSkull } from "./Ornaments";
+import { Sigil } from "./Engraving";
 
 const destinations = [
   { id: "sobre", key: "about" },
@@ -98,8 +98,7 @@ export function GlobalAffordances() {
 
       <header className="site-header">
         <a className="site-wordmark" href="#inicio" aria-label={text.a11y.goHome} onClick={closeMenu}>
-          <MementoSkull className="site-skull" />
-          <span aria-hidden="true">Rayssa Guedes<span className="wordmark-period">.</span></span>
+          <Sigil size={54} /><span aria-hidden="true">r</span>
         </a>
 
         <nav className="site-navigation" aria-label={text.a11y.primaryNav}>
@@ -119,7 +118,7 @@ export function GlobalAffordances() {
         <div className="site-actions">
           <button className="site-effects" type="button" onClick={toggleEffects} aria-pressed={effectsEnabled}
             aria-label={isEnglish ? (effectsEnabled ? "Pause visual effects" : "Enable visual effects") : (effectsEnabled ? "Pausar efeitos visuais" : "Ativar efeitos visuais")}>
-            <span aria-hidden="true">{effectsEnabled ? "◐" : "○"}</span>
+            {effectsEnabled ? <LuPause aria-hidden /> : <LuPlay aria-hidden />}
           </button>
           <button
             className="site-language"
@@ -174,7 +173,7 @@ export function GlobalAffordances() {
       <button
         className={`scroll-top${showTop ? " is-visible" : ""}`}
         type="button"
-        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        onClick={() => window.scrollTo({ top: 0, behavior: "auto" })}
         aria-label={text.a11y.backToTop}
         tabIndex={showTop ? 0 : -1}
       >

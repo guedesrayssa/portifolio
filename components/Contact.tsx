@@ -4,9 +4,8 @@ import type { FormEvent } from "react";
 import { site } from "@/data/site";
 import { copy, siteEn } from "@/data/translations";
 import { useLanguage } from "./LanguageProvider";
-import { CorinthianCapital, LaurelFlourish, SealedLetter } from "./Ornaments";
+import { Chapter } from "./Engraving";
 import { Reveal } from "./Reveal";
-import { SectionIndex } from "./SectionIndex";
 
 export function Contact() {
   const { locale, isEnglish } = useLanguage();
@@ -27,14 +26,12 @@ export function Contact() {
 
   return (
     <section className="contact dark-section" id="contato" aria-labelledby="contact-title">
+      <Chapter index="05" title={text.title} id="contact-title"/>
       <div className="contact-inner">
         <Reveal className="contact-intro">
-          <CorinthianCapital className="contact-capital" />
-          <SectionIndex numeral="VI" tone="dark" />
-          <p className="eyebrow">{text.eyebrow}</p>
-          <h2 id="contact-title">{text.title}</h2>
+
           <p>{text.intro}</p>
-          <LaurelFlourish className="laurel-flourish laurel-flourish-light" />
+          <a href={`mailto:${site.email}`}>{site.email} ↗</a>
         </Reveal>
 
         <Reveal>
@@ -56,13 +53,13 @@ export function Contact() {
               <label htmlFor="contact-message">{text.message}</label>
             </div>
             <button className="contact-submit field-wide" type="submit">
-              {text.submit} <SealedLetter className="contact-submit-letter" />
+              {text.submit} <span aria-hidden>↗</span>
             </button>
           </form>
         </Reveal>
 
         <Reveal className="contact-notes">
-          <a href={`mailto:${site.email}`}>{site.email}</a>
+
           <span>{site.location}</span>
           <span>{languages.join(" · ")}</span>
         </Reveal>

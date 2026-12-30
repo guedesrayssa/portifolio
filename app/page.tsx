@@ -1,11 +1,10 @@
 import { About } from "@/components/About";
-import { BootVeil } from "@/components/BootVeil";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 import { GlobalAffordances } from "@/components/GlobalAffordances";
 import { Hero } from "@/components/Hero";
 import { LanguageProvider } from "@/components/LanguageProvider";
-import { BatCursor } from "@/components/BatCursor";
+import { CursorFollower } from "@/components/CursorFollower";
 import { LocalizedSkipLink } from "@/components/LocalizedSkipLink";
 import { MotionProvider } from "@/components/MotionProvider";
 import { Projects } from "@/components/Projects";
@@ -39,10 +38,9 @@ export default function Home() {
   return (
     <LanguageProvider>
       <MotionProvider>
-        <BootVeil />
         <LocalizedSkipLink />
         <GlobalAffordances />
-        <BatCursor />
+        <CursorFollower />
         <main id="conteudo">
           <Hero />
           <About />
