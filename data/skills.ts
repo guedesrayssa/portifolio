@@ -1,6 +1,6 @@
-import type { SkillGroup } from "@/types/portfolio";
+import type { Locale, SkillGroup } from "@/types/portfolio";
 
-export function skillGroups(locale: "pt" | "en"): readonly SkillGroup[] {
+export function skillGroups(locale: Locale): readonly SkillGroup[] {
   const en = locale === "en";
   return [
     {

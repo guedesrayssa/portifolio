@@ -2,31 +2,32 @@
 
 import { useEffect, useRef, useState } from "react";
 import { LuArrowRight, LuRotateCcw, LuFlame, LuTruck } from "react-icons/lu";
+import type { Project } from "@/types/portfolio";
 import { useEffects } from "./MotionProvider";
 import { useLanguage } from "./LanguageProvider";
 
-const stories = [
-  [
+const stories = {
+  playback: [
     ["Falhas por minuto", "Playback errors per minute"],
     ["Pico de falhas às 14h06", "Error spike at 14:06"],
     ["Hipótese para revisão", "Hypothesis for review"],
   ],
-  [
+  limits: [
     ["Limites iguais para 4 perfis", "Equal limits for 4 profiles"],
     ["Análise de risco", "Risk assessment"],
     ["Crédito redistribuído", "Credit reallocated"],
   ],
-  [
+  dispatch: [
     ["3 focos de incêndio", "3 active wildfires"],
     ["Calculando rotas", "Finding routes"],
     ["3 equipes a caminho", "3 crews dispatched"],
   ],
-  [
+  demand: [
     ["Compras por região", "Purchases by region"],
     ["Demanda estimada", "Estimated demand"],
     ["Onde abrir uma loja?", "Where to open a store?"],
   ],
-];
+} as const;
 
 type Frame = { step: number; en: boolean };
 
@@ -91,9 +92,9 @@ function Demand({step,en}: Frame) {
   </>;
 }
 
-const views = [Playback, Limits, Dispatch, Demand];
+const views = { playback: Playback, limits: Limits, dispatch: Dispatch, demand: Demand };
 
-export function ProjectScene({index}: {index:number}) {
+export function ProjectScene({ scene }: { scene: Project["scene"] }) {
   const { isEnglish: en } = useLanguage();
   const { effectsEnabled } = useEffects();
   const ref = useRef<HTMLDivElement>(null);
@@ -124,14 +125,14 @@ export function ProjectScene({index}: {index:number}) {
     const timer=setTimeout(()=>setStep((step+1)%3),step===2?5200:2800);
     return ()=>clearTimeout(timer);
   },[running,step]);
-  const View=views[index];
+  const View=views[scene];
   return <div className={`project-scene ${running?"is-running":""}`} ref={ref}>
     <div className="scene-masthead">
       <span>{en?"Simulation":"Simulação"}</span>
       <span>0{step+1} / 03</span>
     </div>
     <div className="preview-body">
-      <h4>{stories[index][step][en?1:0]}</h4>
+      <h4>{stories[scene][step][en?1:0]}</h4>
       <View step={step} en={en}/>
     </div>
     <div className="scene-console">

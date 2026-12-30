@@ -1,10 +1,8 @@
 export type Experience = {
   title: string;
-  company?: string;
+  company: string;
   period: string;
   bullets: readonly string[];
-  tags?: readonly string[];
-  milestone?: boolean;
 };
 
 export type SkillGroup = {
@@ -20,24 +18,16 @@ export type Education = {
   bullets: readonly string[];
 };
 
-export type Principle = {
-  title: string;
-  body: string;
-};
-
-export type Maxim = {
-  title: string;
-  translation: string;
-  body: string;
-};
+export type Locale = "pt" | "en";
+type LocalizedText = Record<Locale, string>;
 
 export type Project = {
-  title: string;
+  scene: "playback" | "limits" | "dispatch" | "demand";
+  name: string;
+  title: LocalizedText;
   client: string;
-  period: string;
-  description: string;
+  period: LocalizedText;
+  description: LocalizedText;
   tags: readonly string[];
-  cover: string;
-  accent: "bronze" | "slate" | "ember" | "olive";
-  githubUrl?: string;
+  githubUrl: string;
 };

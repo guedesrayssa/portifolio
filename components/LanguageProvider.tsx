@@ -1,8 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
-
-export type Locale = "pt" | "en";
+import type { Locale } from "@/types/portfolio";
 
 type LanguageContextValue = {
   locale: Locale;
