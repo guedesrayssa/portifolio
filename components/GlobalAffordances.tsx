@@ -12,7 +12,6 @@ const destinations = [
   { id: "sobre", key: "about" },
   { id: "habilidades", key: "skills" },
   { id: "projetos", key: "projects" },
-
   { id: "trajetoria", key: "experience" },
 ] as const;
 

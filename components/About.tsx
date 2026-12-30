@@ -14,7 +14,6 @@ export function About() {
       <Chapter index="01" title={text.title} id="about-title" />
       <div className="portrait-spread">
         <figure>
-
           <div className="portrait">
             <Image src="/rayssa.webp" alt={text.portraitAlt} fill sizes="(max-width: 760px) 74vw, 34vw" />
           </div>

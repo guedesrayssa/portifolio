@@ -1,20 +1,13 @@
 "use client";
 
-import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 
 type RevealProps = {
   children: ReactNode;
   className?: string;
-  delay?: number;
-  direction?: "up" | "left" | "right";
 };
 
-export function Reveal({
-  children,
-  className,
-  delay = 0,
-  direction = "up",
-}: RevealProps) {
+export function Reveal({ children, className }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const node = ref.current;
@@ -32,13 +25,5 @@ export function Reveal({
     return () => observer.disconnect();
   }, []);
 
-  return (
-    <div
-      ref={ref}
-      className={`${className ?? ""} reveal-from-${direction}`.trim()}
-      style={{ "--reveal-delay": `${delay}s` } as CSSProperties}
-    >
-      {children}
-    </div>
-  );
+  return <div ref={ref} className={className}>{children}</div>;
 }

@@ -230,7 +230,7 @@ body .site-contact:hover, .work-link:hover { background:white; color:#070707 }
 /* Scroll follows the viewport; no wheel interception or forced paging. */
 @media(prefers-reduced-motion:no-preference){
   .reveal-armed {opacity:0; translate:0 25px}
-  .reveal-seen {animation:unfold .8s var(--editorial-ease) var(--reveal-delay) both}
+  .reveal-seen {animation:unfold .8s var(--editorial-ease) both}
   @supports (animation-timeline:view()) {
     .chapter {animation:open-rule linear both; animation-timeline:view(); animation-range:entry 0% entry 100%}
     .portrait img {animation:closeup linear both; animation-timeline:view(); animation-range:cover}

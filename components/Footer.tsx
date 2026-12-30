@@ -12,7 +12,6 @@ export function Footer() {
 
   return (
     <footer className="footer dark-section">
-
       <div className="footer-inner">
         <div className="footer-signature"><Sigil size={54} />{site.name}</div>
 

@@ -29,7 +29,6 @@ export function Contact() {
       <Chapter index="05" title={text.title} id="contact-title"/>
       <div className="contact-inner">
         <Reveal className="contact-intro">
-
           <p>{text.intro}</p>
           <a href={`mailto:${site.email}`}>{site.email} ↗</a>
         </Reveal>
@@ -59,7 +58,6 @@ export function Contact() {
         </Reveal>
 
         <Reveal className="contact-notes">
-
           <span>{site.location}</span>
           <span>{languages.join(" · ")}</span>
         </Reveal>

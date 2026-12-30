@@ -14,7 +14,7 @@ export function Trajectory() {
   const studies = isEnglish ? educationEn : education;
   return (
     <section className="path" id="trajetoria" aria-labelledby="path-title">
-      <Chapter index="04" title={isEnglish ? "My path" : "Trajetória"} id="path-title"/>
+      <Chapter index="04" title={copy[locale].nav.experience} id="path-title"/>
       {[
         {title:text.title, rows:entries.map(e=>({...e, name:e.company, role:e.title, note:""}))},
         {title:text.educationTitle, rows:studies.map(e=>({...e, name:e.degree, role:e.institution}))}
