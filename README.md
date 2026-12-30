@@ -1,6 +1,6 @@
 <div align="center">
 
-# Rayssa Guedes França
+# Rayssa Guedes
 
 **Software Engineer · Computer Science @ Inteli**
 
@@ -24,10 +24,10 @@ projects.
   handling and generated metadata.
 - **Tailwind CSS 4 and custom CSS** define the responsive editorial layout without a UI
   component library.
-- **Framer Motion, Canvas and CSS keyframes** power reveals, particles, transitions and
-  the custom leaf cursor.
-- **Inline SVG components** generate the classical ornaments and section dividers.
-- **Local fonts** avoid external font requests.
+- **Canvas and the Web Animations API** draw the ASCII rings and local click effect.
+- **CSS sticky positioning** keeps the skills heading and artwork in view while the
+  categories scroll. Projects use interactive simulations with illustrative data.
+- **Local WOFF2 fonts** and a preloaded hero image keep the opening self-contained.
 - **Data-driven content** separates projects, experience, skills and translations from
   the visual components.
 - **Accessibility** includes semantic landmarks, keyboard navigation, a skip link and
@@ -42,7 +42,7 @@ while bilingual content and portfolio records live in `data/`.
 app/          routes, page composition, fonts, styles and metadata
 components/   sections, providers, interactions and SVG ornaments
 data/         portfolio content and translations
-public/       portrait, hero artwork and project covers
+public/       portrait, lettering and hero artwork
 types/        shared TypeScript models
 ```
 
@@ -61,7 +61,7 @@ Only generated or local files are ignored, including `node_modules/`, `.next/`,
 Requires Node.js 24.
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
