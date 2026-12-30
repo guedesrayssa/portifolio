@@ -1,4 +1,4 @@
-import type { Education, Experience, Maxim, Principle, Project, SkillGroup } from "@/types/portfolio";
+import type { Education, Experience, Maxim, Principle, Project } from "@/types/portfolio";
 
 export const copy = {
   pt: {
@@ -14,8 +14,8 @@ export const copy = {
     nav: {
       home: "Início",
       about: "Sobre",
-      experience: "Experiência",
-      skills: "Habilidades",
+      experience: "Trajetória",
+      skills: "Skills",
       projects: "Projetos",
       principles: "Princípios",
       contact: "Contato",
@@ -23,17 +23,16 @@ export const copy = {
     hero: { explore: "Explorar", projects: "Ver projetos" },
     about: {
       title: "Sobre mim",
-      bodyPrimary:
-        "Sou engenheira de software e IA e estudante de Ciência da Computação no Inteli. Desenvolvo aplicações de ponta a ponta que unem dados, modelos e interfaces — da observabilidade do Globoplay a sistemas de decisão para crédito.",
-      bodySecondary:
-        "No Banco Safra, trabalhei na confiabilidade e memória de agentes de IA e ajudei a reduzir em 40% o tamanho dos arquivos de histórico. Como vice-presidente da Inteli Júnior, também lidero pessoas e projetos de tecnologia.",
+      lead: "Entrei na tecnologia porque gostava de construir coisas. Fiquei porque vi como software e IA podem transformar a maneira de tomar decisões, gerir operações e resolver problemas complexos.",
+      bodyPrimary: "Meu objetivo é unir engenharia de software e IA para simplificar o trabalho de quem lida com grandes volumes de informação. Já automatizei o envio de alertas sobre problemas em entregas e desenvolvi agentes de IA que ajudam equipes jurídicas a pesquisar e verificar informações.",
+      bodySecondary: "Minha trajetória em Ciência da Computação também me levou à liderança. Na empresa júnior, comecei desenvolvendo aplicações web para clientes e cheguei à vice-presidência, onde coordenei equipes e acompanhei as entregas dos projetos.",
       education: "Ciência da Computação · Inteli",
       educationLabel: "Formação",
       focus: "Software · IA aplicada",
       focusLabel: "Foco",
       location: "São Paulo · Brasil",
       locationLabel: "Base",
-      portraitAlt: "Retrato de Rayssa Guedes França",
+      portraitAlt: "Retrato de Rayssa Guedes",
       portraitCaptionPrefix: "Retrato de",
       portraitCaptionStruck: "Dorian Gray",
       portraitCaptionName: "Rayssa Guedes",
@@ -42,10 +41,10 @@ export const copy = {
       eyebrow: "Crônicas de uma trajetória",
       title: "Experiência",
       educationEyebrow: "Formação e vida acadêmica",
-      educationTitle: "Estudos",
+      educationTitle: "Formação",
     },
     skills: {
-      title: "Fundamentos",
+      title: "Skills",
       quote:
         "The strength of the structure lies in the integrity of its base; mastery is but logic applied with discipline.",
       manifesto: "Manifesto de engenharia",
@@ -70,13 +69,13 @@ export const copy = {
     },
     contact: {
       eyebrow: "Correspondência",
-      title: "Vamos construir.",
-      intro: "Um problema relevante, um produto ambicioso ou uma boa conversa sobre tecnologia.",
+      title: "Vamos conversar?",
+      intro: "Tem um projeto em mente? Me conte o que está tentando resolver.",
       name: "Nome",
       email: "E-mail",
       subject: "Assunto",
       message: "Mensagem",
-      submit: "Enviar mensagem",
+      submit: "Abrir no e-mail",
       defaultSubject: "Contato pelo portfólio",
       greeting: "Olá, Rayssa!",
       from: "De",
@@ -84,7 +83,7 @@ export const copy = {
     footer: {
       memento: "Memento Mori",
       mementoGloss: "Lembre-se de que o tempo é finito — construa o que merece durar.",
-      copyright: "© 2026 Rayssa Guedes França. Todos os direitos reservados.",
+      copyright: "© 2026 Rayssa Guedes. Todos os direitos reservados.",
     },
   },
   en: {
@@ -100,7 +99,7 @@ export const copy = {
     nav: {
       home: "Home",
       about: "About",
-      experience: "Experience",
+      experience: "My path",
       skills: "Skills",
       projects: "Projects",
       principles: "Principles",
@@ -109,17 +108,16 @@ export const copy = {
     hero: { explore: "Explore", projects: "View projects" },
     about: {
       title: "About me",
-      bodyPrimary:
-        "I am a software and AI engineer studying Computer Science at Inteli. I build end-to-end applications that connect data, models and interfaces — from Globoplay observability to credit decision systems.",
-      bodySecondary:
-        "At Banco Safra, I worked on the reliability and memory of AI agents and helped reduce conversation-history file sizes by 40%. As vice president of Inteli Júnior, I also lead people and technology projects.",
+      lead: "I started in technology because I liked building things. I stayed because I realized software and AI can change how decisions are made, operations are run and people solve complex problems!",
+      bodyPrimary: "My goal is to bring software engineering and AI together to make it easier for people to work with large amounts of information. I’ve automated delivery alerts for logistics teams and built AI agents that help legal teams research and verify information.",
+      bodySecondary: "Studying computer science also led me to leadership. At our student-run company, I started out building web applications for clients and went on to serve as vice president, coordinating teams and overseeing project delivery.",
       education: "Computer Science · Inteli",
       educationLabel: "Education",
       focus: "Software · applied AI",
       focusLabel: "Focus",
       location: "São Paulo · Brazil",
       locationLabel: "Based in",
-      portraitAlt: "Portrait of Rayssa Guedes França",
+      portraitAlt: "Portrait of Rayssa Guedes",
       portraitCaptionPrefix: "Portrait of",
       portraitCaptionStruck: "Dorian Gray",
       portraitCaptionName: "Rayssa Guedes",
@@ -128,10 +126,10 @@ export const copy = {
       eyebrow: "Chronicles of a journey",
       title: "Experience",
       educationEyebrow: "Education and academic life",
-      educationTitle: "Studies",
+      educationTitle: "Education",
     },
     skills: {
-      title: "Foundations",
+      title: "Skills",
       quote:
         "The strength of the structure lies in the integrity of its base; mastery is but logic applied with discipline.",
       manifesto: "Engineering manifesto",
@@ -156,13 +154,13 @@ export const copy = {
     },
     contact: {
       eyebrow: "Correspondence",
-      title: "Let’s build.",
-      intro: "A meaningful problem, an ambitious product, or a good conversation about technology.",
+      title: "Get in touch",
+      intro: "Have a project in mind? Tell me what you’re trying to solve.",
       name: "Name",
       email: "Email",
       subject: "Subject",
       message: "Message",
-      submit: "Send message",
+      submit: "Open in email",
       defaultSubject: "Portfolio inquiry",
       greeting: "Hi, Rayssa!",
       from: "From",
@@ -170,76 +168,60 @@ export const copy = {
     footer: {
       memento: "Memento Mori",
       mementoGloss: "Remember that time is finite — build what deserves to last.",
-      copyright: "© 2026 Rayssa Guedes França. All rights reserved.",
+      copyright: "© 2026 Rayssa Guedes. All rights reserved.",
     },
   },
 } as const;
 
 export const experiencesEn: readonly Experience[] = [
   {
-    title: "Winter Internship — AI & Data Science",
-    company: "Banco Safra",
-    period: "JUL 2026 — AUG 2026",
-    bullets: [
-      "Improved two AI ecosystems with more than 18 agents each, used for research, investigation, asset validation, and credit-recovery workflows.",
-      "Analyzed usage and identified reliability bottlenecks and context loss, refining prompts, safety guardrails, and memory optimization.",
-      "Refined conversation-history storage for scalability, reducing file size by 40% without losing essential information.",
-    ],
-    tags: ["AI", "LLMs", "Python", "Prompt Engineering"],
+    "company": "Banco Safra",
+    "title": "AI & data science internship",
+    "period": "Jul – Aug 2026",
+    "bullets": [
+      "I worked on AI agents that help legal teams research and verify information. I traced where the agents lost context and changed how they stored conversation history.",
+      "The history files became 40% smaller while retaining the information the team needed."
+    ]
   },
   {
-    title: "Summer Internship — Supply Chain & Automation",
-    company: "Compra Agora (Unilever)",
-    period: "JAN 2026 — FEB 2026",
-    bullets: [
-      "Developed a logistics control tower to monitor damages and returns, integrated with a WhatsApp chatbot.",
-      "Built automated workflows in n8n and business rules in JavaScript, using SQL and Databricks to manage states, SLAs, and the escalation of critical incidents.",
-      "Eliminated manual triage and increased communication speed between drivers and the operations center by 60%.",
-    ],
-    tags: ["n8n", "JavaScript", "SQL", "Databricks"],
+    "company": "Compra Agora · Unilever",
+    "title": "Logistics automation internship",
+    "period": "Jan – Feb 2026",
+    "bullets": [
+      "When a delivery was damaged or returned, drivers relied on the operations team to route each case. I built a WhatsApp workflow that classified reports and notified the right team.",
+      "Drivers and the operations team were able to communicate 60% faster."
+    ]
   },
   {
-    title: "Vice President",
-    company: "Inteli Júnior",
-    period: "DEC 2025 — PRESENT",
-    bullets: [
-      "Served as vice president of a junior enterprise with 60+ members, coordinating Technology, Business, People, and client delivery.",
-      "Led strategic planning, governance, metrics, and technology project management — reaching 201.6% of the annual target and BRL 128K in revenue in three months.",
-      "Previously Software Engineer (Feb–Dec 2025), developing full-stack web platforms with React.js and JavaScript.",
-    ],
-    tags: ["Management", "React.js", "JavaScript"],
-  },
+    "company": "Inteli Júnior",
+    "title": "From software developer to vice president",
+    "period": "Since Feb 2025",
+    "bullets": [
+      "I started by building web applications for clients of a student-run technology company. As vice president, I coordinated department leads and tracked client projects across a team of more than 60 people.",
+      "In three months, the team earned over R$125,000 in revenue, more than twice its annual target."
+    ]
+  }
 ];
 
 export const educationEn: readonly Education[] = [
   {
-    institution: "Inteli — Institute of Technology and Leadership",
-    degree: "Computer Science",
-    period: "JAN 2025 — DEC 2028",
-    note: "Full scholarship",
-    bullets: [
-      "Project-Based Learning (PBL): 16 projects across the degree, built with companies such as Mars, Chilli Beans, Copel, Suzano, Banco PAN and Rede Globo.",
-      "Student organisations: Vice President of Inteli Júnior, plus EchoSec, the cybersecurity society, and the Inteli Consulting Society.",
-    ],
+    "institution": "Inteli · Instituto de Tecnologia e Liderança",
+    "degree": "Computer Science",
+    "period": "2025 — 2028 (expected)",
+    "note": "Full scholarship",
+    "bullets": [
+      "Every ten weeks, my team takes on a problem proposed by a company. We start by talking to the people who will use the system and finish by demonstrating what we built.",
+      "I also took part in student groups focused on cybersecurity and consulting."
+    ]
   },
   {
-    institution: "UFABC — Federal University of ABC",
-    degree: "BSc in Science and Technology",
-    period: "APR 2023 — DEC 2024",
-    bullets: [
-      "Where my journey in Computing began, before transferring to Inteli on a full scholarship.",
-    ],
-  },
-];
-
-export const skillGroupsEn: readonly SkillGroup[] = [
-  { title: "Frontend", subtitle: "The façade", items: ["React.js", "Next.js", "TypeScript", "JavaScript"] },
-  {
-    title: "Backend",
-    subtitle: "The foundation",
-    items: ["Python", "Java", "Node.js", "Spring Boot", "FastAPI", "PostgreSQL", "Docker"],
-  },
-  { title: "AI & Data", subtitle: "Applied intelligence", items: ["AI Agents", "Machine Learning", "Generative AI", "SQL", "AWS", "Databricks", "n8n"] },
+    "institution": "UFABC · Universidade Federal do ABC",
+    "degree": "Science and Technology",
+    "period": "2023 — 2024",
+    "bullets": [
+      "I started university in an interdisciplinary program and discovered I wanted to focus on computing. I left UFABC when I received a full scholarship to study at Inteli."
+    ]
+  }
 ];
 
 export const projectsEn: readonly Project[] = [

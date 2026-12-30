@@ -9,7 +9,6 @@ export type Experience = {
 
 export type SkillGroup = {
   title: string;
-  subtitle: string;
   items: readonly string[];
 };
 

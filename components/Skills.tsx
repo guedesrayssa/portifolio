@@ -1,13 +1,24 @@
 "use client";
 
 import type { IconType } from "react-icons";
-import { LuBot, LuBrainCircuit, LuBraces, LuDatabase, LuSparkles } from "react-icons/lu";
+import { LuBot, LuBrainCircuit, LuBraces, LuChartScatter, LuDatabase, LuNetwork, LuSparkles, LuTrees } from "react-icons/lu";
 import {
+  SiAmazonapigateway,
+  SiAmazondynamodb,
+  SiAmazonec2,
   SiAmazonwebservices,
+  SiAwslambda,
+  SiCelery,
+  SiD3Dotjs,
+  SiExpress,
+  SiMqtt,
+  SiRedis,
+  SiScikitlearn,
+  SiSupabase,
+  SiTailwindcss,
   SiDatabricks,
   SiDocker,
   SiFastapi,
-  SiGithub,
   SiJavascript,
   SiN8N,
   SiNextdotjs,
@@ -21,18 +32,20 @@ import {
 } from "react-icons/si";
 
 import { skillGroups } from "@/data/skills";
-import { copy, skillGroupsEn } from "@/data/translations";
+import { copy } from "@/data/translations";
 import { useLanguage } from "./LanguageProvider";
-import { FoundationEmblem, LaurelFlourish } from "./Ornaments";
-import { PillarColumn } from "./PillarColumn";
+import { AsciiRings } from "./AsciiRings";
+import { Chapter } from "./Engraving";
 import { Reveal } from "./Reveal";
-import { SectionIndex } from "./SectionIndex";
 
 const skillIcons: Record<string, IconType> = {
   "React.js": SiReact,
   "Next.js": SiNextdotjs,
   TypeScript: SiTypescript,
   JavaScript: SiJavascript,
+  "Tailwind CSS": SiTailwindcss,
+  "D3.js": SiD3Dotjs,
+  Express: SiExpress,
   Python: SiPython,
   Java: SiOpenjdk,
   "Node.js": SiNodedotjs,
@@ -44,7 +57,19 @@ const skillIcons: Record<string, IconType> = {
   PostgreSQL: SiPostgresql,
   AWS: SiAmazonwebservices,
   Docker: SiDocker,
-  "Git/GitHub": SiGithub,
+  Lambda: SiAwslambda,
+  EC2: SiAmazonec2,
+  "API Gateway": SiAmazonapigateway,
+  "IoT Core": LuNetwork,
+  "Scikit-learn": SiScikitlearn,
+  "Random Forest": LuTrees,
+  "K-Means": LuChartScatter,
+  KNN: LuNetwork,
+  DynamoDB: SiAmazondynamodb,
+  Redis: SiRedis,
+  Supabase: SiSupabase,
+  MQTT: SiMqtt,
+  Celery: SiCelery,
   n8n: SiN8N,
   Databricks: SiDatabricks,
   "Agentes de IA": LuBot,
@@ -55,41 +80,29 @@ const skillIcons: Record<string, IconType> = {
 };
 
 export function Skills() {
-  const { locale, isEnglish } = useLanguage();
+  const { locale } = useLanguage();
   const text = copy[locale].skills;
-  const groups = isEnglish ? skillGroupsEn : skillGroups;
+  const groups = skillGroups(locale);
   return (
-    <section
-      className="foundations dark-section"
-      id="habilidades"
-      aria-labelledby="foundations-title"
-    >
-      <div className="foundations-spot" aria-hidden="true" />
-      <div className="wide-container foundations-inner">
-        <Reveal className="editorial-heading editorial-heading-light foundations-heading">
-          <SectionIndex numeral="II" tone="dark" />
-          <span className="foundations-emblem-drift">
-            <FoundationEmblem className="foundations-emblem" />
-          </span>
-          <h2 id="foundations-title">{text.title}</h2>
-
-          <span className="heading-rule" aria-hidden="true" />
-          <LaurelFlourish className="laurel-flourish laurel-flourish-light" />
-        </Reveal>
-
-        <div className="pillar-grid">
-          {groups.map((group, groupIndex) => (
-            <PillarColumn
-              key={group.title}
-              order={groupIndex}
-              subtitle={group.subtitle}
-              title={group.title}
-              items={group.items}
-              iconFor={(item) => skillIcons[item] ?? LuBraces}
-            />
+    <section className="toolset" id="habilidades" aria-labelledby="foundations-title">
+      <div className="lab">
+        <div className="skills-frame">
+          <Chapter index="02" title={text.title} id="foundations-title" />
+          <AsciiRings />
+        </div>
+        <div className="disciplines">
+          {groups.map((group) => (
+            <Reveal key={group.title}>
+              <h3>{group.title}</h3>
+              <ul>
+                {group.items.map(item => {
+                  const Icon = skillIcons[item] ?? LuBraces;
+                  return <li key={item}><Icon aria-hidden />{item}</li>;
+                })}
+              </ul>
+            </Reveal>
           ))}
         </div>
-
       </div>
     </section>
   );

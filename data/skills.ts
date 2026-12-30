@@ -1,27 +1,39 @@
 import type { SkillGroup } from "@/types/portfolio";
 
-export const skillGroups: readonly SkillGroup[] = [
-  {
-    title: "Frontend",
-    subtitle: "A fachada",
-    items: ["React.js", "Next.js", "TypeScript", "JavaScript"],
-  },
-  {
-    title: "Backend",
-    subtitle: "O alicerce",
-    items: [
-      "Python",
-      "Java",
-      "Node.js",
-      "Spring Boot",
-      "FastAPI",
-      "PostgreSQL",
-      "Docker",
-    ],
-  },
-  {
-    title: "IA e Dados",
-    subtitle: "Inteligência aplicada",
-    items: ["Agentes de IA", "Machine Learning", "IA Generativa", "SQL", "AWS", "Databricks", "n8n"],
-  },
-] as const;
+export function skillGroups(locale: "pt" | "en"): readonly SkillGroup[] {
+  const en = locale === "en";
+  return [
+    {
+      title: "Frontend",
+      items: ["React.js", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS", "D3.js"],
+    },
+    {
+      title: "Backend",
+      items: ["Python", "Java", "Node.js", "Express", "Spring Boot", "FastAPI", en ? "REST APIs" : "APIs REST"],
+    },
+    {
+      title: en ? "AI" : "IA",
+      items: [
+        en ? "AI Agents" : "Agentes de IA",
+        en ? "Generative AI" : "IA Generativa",
+        "Machine Learning",
+        "Scikit-learn",
+        "Random Forest",
+        "K-Means",
+        "KNN",
+      ],
+    },
+    {
+      title: en ? "Data" : "Dados",
+      items: ["SQL", "PostgreSQL", "Databricks", "DynamoDB", "Redis", "Supabase"],
+    },
+    {
+      title: "Cloud",
+      items: ["AWS", "Lambda", "EC2", "API Gateway", "IoT Core", "Docker"],
+    },
+    {
+      title: en ? "Automation" : "Automação",
+      items: ["n8n", "MQTT", "Celery"],
+    },
+  ];
+}
