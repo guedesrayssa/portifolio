@@ -2,20 +2,11 @@ import type { Experience } from "@/types/portfolio";
 
 export const experiences: readonly Experience[] = [
   {
-    title: "Student Job — Dados e Melhoria de Processos",
-    company: "Inteli",
-    period: "MAR 2026 — PRESENTE",
-    bullets: [
-      "Desenvolvimento de planilhas automatizadas para centralização e análise das jornadas de trabalho de profissionais terceirizados, utilizando Python, apoiando a conferência de horários e identificando inconsistências, reduzindo o trabalho manual de Infraestrutura e Facilities.",
-    ],
-    tags: ["Python"],
-  },
-  {
     title: "Estágio de Férias — IA e Ciência de Dados",
     company: "Banco Safra",
     period: "JUL 2026 — AGO 2026",
     bullets: [
-      "Aprimoramento de dois ecossistemas de IA, com 16 agentes cada, integrados a uma plataforma de orquestração, utilizados pelo time jurídico em fluxos de pesquisa, investigação, validação patrimonial e recuperação de crédito.",
+      "Aprimoramento de dois ecossistemas com mais de 18 agentes de IA cada, utilizados em fluxos de pesquisa, investigação, validação patrimonial e recuperação de crédito.",
       "Análise de uso e identificação de gargalos de confiabilidade e perda de contexto, com refinamento de prompts, travas de segurança e otimização de memória.",
       "Refinamento do armazenamento de históricos de conversa com foco em escalabilidade, reduzindo em 40% o tamanho dos arquivos sem perda de informações essenciais.",
     ],
@@ -42,13 +33,5 @@ export const experiences: readonly Experience[] = [
       "Anteriormente Engenheira de Software (fev–dez 2025), desenvolvendo plataformas web full stack com React.js e JavaScript.",
     ],
     tags: ["Gestão", "React.js", "JavaScript"],
-  },
-  {
-    title: "Consultora de Vendas / Líder de Vendas",
-    company: "Claro Brasil",
-    period: "OUT 2023 — DEZ 2024",
-    bullets: [
-      "Liderança de equipe de 6 pessoas, com metas, análise de desempenho e estratégias comerciais, contribuindo para aumento de 20% nos resultados nos primeiros três meses.",
-    ],
   },
 ] as const;

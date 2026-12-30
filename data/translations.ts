@@ -15,7 +15,7 @@ export const copy = {
       home: "Início",
       about: "Sobre",
       experience: "Experiência",
-      skills: "Skills",
+      skills: "Habilidades",
       projects: "Projetos",
       principles: "Princípios",
       contact: "Contato",
@@ -24,12 +24,12 @@ export const copy = {
     about: {
       title: "Sobre mim",
       bodyPrimary:
-        "Sou estudante de Ciência da Computação no Inteli e engenheira de software com foco em engenharia de software e inteligência artificial. Trabalho com Python, Java, JavaScript e SQL para transformar problemas reais em sistemas escaláveis.",
+        "Sou engenheira de software e IA e estudante de Ciência da Computação no Inteli. Desenvolvo aplicações de ponta a ponta que unem dados, modelos e interfaces — da observabilidade do Globoplay a sistemas de decisão para crédito.",
       bodySecondary:
-        "Como vice-presidente da Inteli Júnior, também lidero pessoas, projetos e decisões de negócio. Quero construir produtos que conectem tecnologia, pessoas e impacto mensurável.",
+        "No Banco Safra, trabalhei na confiabilidade e memória de agentes de IA e ajudei a reduzir em 40% o tamanho dos arquivos de histórico. Como vice-presidente da Inteli Júnior, também lidero pessoas e projetos de tecnologia.",
       education: "Ciência da Computação · Inteli",
       educationLabel: "Formação",
-      focus: "Engenharia de software · IA",
+      focus: "Software · IA aplicada",
       focusLabel: "Foco",
       location: "São Paulo · Brasil",
       locationLabel: "Base",
@@ -45,7 +45,7 @@ export const copy = {
       educationTitle: "Estudos",
     },
     skills: {
-      title: "Foundations",
+      title: "Fundamentos",
       quote:
         "The strength of the structure lies in the integrity of its base; mastery is but logic applied with discipline.",
       manifesto: "Manifesto de engenharia",
@@ -58,6 +58,11 @@ export const copy = {
       profile: "Perfil",
       cta: "Ver mais no GitHub",
       githubLabel: "Abrir no GitHub",
+      carousel: "Projetos, um por vez",
+      previous: "Projeto anterior",
+      next: "Próximo projeto",
+      goTo: "Ir para o projeto",
+      position: "Projeto",
     },
     principle: {
       eyebrow: "Máximas",
@@ -105,12 +110,12 @@ export const copy = {
     about: {
       title: "About me",
       bodyPrimary:
-        "I am a Computer Science student at Inteli and a software engineer focused on software engineering and artificial intelligence. I use Python, Java, JavaScript, and SQL to turn real-world problems into scalable systems.",
+        "I am a software and AI engineer studying Computer Science at Inteli. I build end-to-end applications that connect data, models and interfaces — from Globoplay observability to credit decision systems.",
       bodySecondary:
-        "As Vice President of Inteli Júnior, I also lead people, projects, and business decisions. I want to build products that connect technology, people, and measurable impact.",
+        "At Banco Safra, I worked on the reliability and memory of AI agents and helped reduce conversation-history file sizes by 40%. As vice president of Inteli Júnior, I also lead people and technology projects.",
       education: "Computer Science · Inteli",
       educationLabel: "Education",
-      focus: "Software engineering · AI",
+      focus: "Software · applied AI",
       focusLabel: "Focus",
       location: "São Paulo · Brazil",
       locationLabel: "Based in",
@@ -139,6 +144,11 @@ export const copy = {
       profile: "Profile",
       cta: "View more on GitHub",
       githubLabel: "Open on GitHub",
+      carousel: "Projects, one at a time",
+      previous: "Previous project",
+      next: "Next project",
+      goTo: "Go to project",
+      position: "Project",
     },
     principle: {
       eyebrow: "Maxims",
@@ -167,20 +177,11 @@ export const copy = {
 
 export const experiencesEn: readonly Experience[] = [
   {
-    title: "Student Job — Data & Process Improvement",
-    company: "Inteli",
-    period: "MAR 2026 — PRESENT",
-    bullets: [
-      "Developed automated spreadsheets in Python to centralize and analyze outsourced professionals’ work schedules, supporting time-sheet checks, flagging inconsistencies, and reducing manual work for Infrastructure and Facilities.",
-    ],
-    tags: ["Python"],
-  },
-  {
     title: "Winter Internship — AI & Data Science",
     company: "Banco Safra",
     period: "JUL 2026 — AUG 2026",
     bullets: [
-      "Improved two AI ecosystems, each comprising 16 agents integrated into an orchestration platform and used by the legal team for research, investigation, asset validation, and credit-recovery workflows.",
+      "Improved two AI ecosystems with more than 18 agents each, used for research, investigation, asset validation, and credit-recovery workflows.",
       "Analyzed usage and identified reliability bottlenecks and context loss, refining prompts, safety guardrails, and memory optimization.",
       "Refined conversation-history storage for scalability, reducing file size by 40% without losing essential information.",
     ],
@@ -207,14 +208,6 @@ export const experiencesEn: readonly Experience[] = [
       "Previously Software Engineer (Feb–Dec 2025), developing full-stack web platforms with React.js and JavaScript.",
     ],
     tags: ["Management", "React.js", "JavaScript"],
-  },
-  {
-    title: "Sales Consultant / Sales Lead",
-    company: "Claro Brasil",
-    period: "OCT 2023 — DEC 2024",
-    bullets: [
-      "Led a six-person team across targets, performance analysis, and commercial strategies, contributing to a 20% increase in results during the first three months.",
-    ],
   },
 ];
 
@@ -244,27 +237,27 @@ export const skillGroupsEn: readonly SkillGroup[] = [
   {
     title: "Backend",
     subtitle: "The foundation",
-    items: ["Python", "Java", "Node.js", "Spring Boot", "FastAPI", "REST APIs", "SQL", "PostgreSQL"],
+    items: ["Python", "Java", "Node.js", "Spring Boot", "FastAPI", "PostgreSQL", "Docker"],
   },
-  { title: "Tools", subtitle: "The toolkit", items: ["AWS", "Docker", "Git/GitHub", "n8n", "Databricks"] },
+  { title: "AI & Data", subtitle: "Applied intelligence", items: ["AI Agents", "Machine Learning", "Generative AI", "SQL", "AWS", "Databricks", "n8n"] },
 ];
 
 export const projectsEn: readonly Project[] = [
   {
-    title: "Telemetry and Monitoring Platform",
+    title: "AI-Powered Observability Platform",
     client: "Grupo Globo (Globoplay)",
-    period: "AUG–OCT 2025",
+    period: "AUG–OCT 2026",
     description:
-      "Monitoring and error-telemetry platform for Globoplay streaming, bringing together evidence and root-cause hypotheses to support front-end error diagnosis.",
-    tags: ["Python", "React", "Docker", "AWS (EC2, Lambda)"],
+      "Globoplay observability platform combining anomaly detection, Random Forest forecasting, and generative AI to formulate evidence-based root-cause hypotheses for human review.",
+    tags: ["React", "Python", "AWS", "Machine Learning"],
     cover: "/projects/telemetria-globoplay.jpg",
     accent: "slate",
-    githubUrl: "https://github.com/guedesrayssa",
+    githubUrl: "https://github.com/guedesrayssa/viewshow-ai-observability",
   },
   {
     title: "Credit Limit Optimization Model",
     client: "Banco Pan",
-    period: "MAR–JUN 2026",
+    period: "APR–JUN 2026",
     description:
       "Linear programming model to optimize pre-approved credit limits, balancing profitability, risk, and business constraints. Simplex-based solver, validated with OR-Tools across more than 2.8 million records.",
     tags: ["Python", "React.js", "PostgreSQL", "Docker", "OR-Tools"],
@@ -275,7 +268,7 @@ export const projectsEn: readonly Project[] = [
   {
     title: "Wildfire Response Optimization System",
     client: "Suzano",
-    period: "JAN–MAR 2026",
+    period: "JAN–APR 2026",
     description:
       "Resource-allocation system for wildfire response, modeled with graphs and minimum-cost flow algorithms (SSP and Network Simplex). Equivalence to the optimal solution validated with Google OR-Tools across 640 scenarios.",
     tags: ["Java", "Spring Boot", "Next.js", "PostgreSQL"],
@@ -313,11 +306,6 @@ export const principlesEn: readonly Principle[] = [
 
 export const maximsEn: readonly Maxim[] = [
   {
-    title: "Amor Fati",
-    translation: "Love of fate",
-    body: "Accepting the hard problem as a necessary part of the work. Blurred requirements, hostile legacy, short deadlines — that is where engineering actually happens.",
-  },
-  {
     title: "Summum Bonum",
     translation: "The highest good",
     body: "Clarity over cleverness. Readable, structured, scalable code is the only kind of excellence that survives both time and the team.",
@@ -326,6 +314,11 @@ export const maximsEn: readonly Maxim[] = [
     title: "Premeditatio Malorum",
     translation: "The premeditation of evils",
     body: "Before defending an idea, look for the evidence that breaks it. Metrics, validation and experiments turn a hypothesis into a reliable system.",
+  },
+  {
+    title: "Amor Fati",
+    translation: "Love of fate",
+    body: "Accepting the hard problem as a necessary part of the work. Blurred requirements, hostile legacy, short deadlines — that is where engineering actually happens.",
   },
 ];
 

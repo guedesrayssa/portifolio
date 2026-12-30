@@ -15,14 +15,13 @@ export const skillGroups: readonly SkillGroup[] = [
       "Node.js",
       "Spring Boot",
       "FastAPI",
-      "APIs REST",
-      "SQL",
       "PostgreSQL",
+      "Docker",
     ],
   },
   {
-    title: "Ferramentas",
-    subtitle: "O arsenal",
-    items: ["AWS", "Docker", "Git/GitHub", "n8n", "Databricks"],
+    title: "IA e Dados",
+    subtitle: "Inteligência aplicada",
+    items: ["Agentes de IA", "Machine Learning", "IA Generativa", "SQL", "AWS", "Databricks", "n8n"],
   },
 ] as const;

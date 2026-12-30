@@ -1,6 +1,6 @@
 export const site = {
   name: "Rayssa Guedes França",
-  role: "Software Engineer",
+  role: "Software & AI Engineer",
   email: "guedesrayssaa@gmail.com",
   location: "São Paulo, SP",
   education:
