@@ -36,7 +36,7 @@ function ProjectPage({ project, index }: { project: Project; index: number }) {
         <p className="folio-subtitle">{project.title}</p>
         <p className="folio-description">{summaries[locale][index]}</p>
         <TagList tags={project.tags} />
-        <a className="folio-code" href={project.githubUrl} target="_blank" rel="noopener noreferrer" aria-label={`${copy[locale].projects.githubLabel}: ${names[index]}`}><SiGithub aria-hidden="true" />{locale === "pt" ? "Código e detalhes" : "Code & details"}<span aria-hidden="true">↗</span></a>
+        <a className="folio-code" href={project.githubUrl} target="_blank" rel="noopener noreferrer" aria-label={`${locale === "pt" ? "Código e detalhes" : "Code & details"} · ${names[index]} · GitHub`}><SiGithub aria-hidden="true" />{locale === "pt" ? "Código e detalhes" : "Code & details"}<span aria-hidden="true">↗</span></a>
 
       </div>
     </article>

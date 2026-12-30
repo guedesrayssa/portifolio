@@ -18,6 +18,8 @@ const destinations = [
 
 export function GlobalAffordances() {
   const progressRef = useRef<HTMLDivElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
+  const menuButton = useRef<HTMLButtonElement>(null);
   const [showTop, setShowTop] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("inicio");
@@ -25,45 +27,26 @@ export function GlobalAffordances() {
   const text = copy[locale];
   const { effectsEnabled, toggleEffects } = useEffects();
 
+  // Read layout once per frame, even during rapid scrolling.
   useEffect(() => {
-    const update = () => setShowTop(window.scrollY > window.innerHeight * 0.7);
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    return () => window.removeEventListener("scroll", update);
-  }, []);
-
-  // Written straight to the DOM: this runs on every scroll frame.
-  useEffect(() => {
-    const bar = progressRef.current;
-    if (!bar) return;
-    const update = () => {
-      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-      const ratio = scrollable > 0 ? Math.min(1, window.scrollY / scrollable) : 0;
-      bar.style.transform = `scaleX(${ratio})`;
-    };
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    return () => {
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
-    };
-  }, []);
-
-  useEffect(() => {
-    const sections = ["inicio", ...destinations.map((destination) => destination.id)]
-      .map((id) => document.getElementById(id))
-      .filter((section): section is HTMLElement => Boolean(section));
-
+    const sections = ["inicio", ...destinations.map(({id}) => id), "contato"]
+      .map(id => document.getElementById(id))
+      .filter((element): element is HTMLElement => !!element);
     let frame = 0;
     const update = () => {
       frame = 0;
-      const probe = window.innerHeight * .32;
+      const y = window.scrollY;
+      const height = window.innerHeight;
+      const limit = document.documentElement.scrollHeight - height;
+      const ratio = limit > 0 ? Math.max(0, Math.min(1, y / limit)) : 0;
+      const probe = Math.max(height * .32, (headerRef.current?.offsetHeight ?? 0) + 1);
       const current = sections.find(section => {
         const bounds = section.getBoundingClientRect();
         return bounds.top <= probe && bounds.bottom > probe;
       });
+      if (progressRef.current) progressRef.current.style.transform = `scaleX(${ratio})`;
       if (current) setActiveSection(current.id);
+      setShowTop(y > height * .7);
     };
     const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
     schedule();
@@ -74,20 +57,32 @@ export function GlobalAffordances() {
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
     };
-  }, []);
+  }, [locale]);
 
   const closeMenu = () => setMenuOpen(false);
 
   useEffect(() => {
     if (!menuOpen) return;
+    const desktop = matchMedia("(min-width: 851px)");
+    const dismiss = (event: Event) => {
+      if (event.target instanceof Node && !headerRef.current?.contains(event.target)) closeMenu();
+    };
     const onEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        setMenuOpen(false);
-        document.querySelector<HTMLButtonElement>(".site-menu-toggle")?.focus();
+        closeMenu();
+        menuButton.current?.focus();
       }
     };
-    window.addEventListener("keydown", onEscape);
-    return () => window.removeEventListener("keydown", onEscape);
+    desktop.addEventListener("change", closeMenu);
+    document.addEventListener("pointerdown", dismiss);
+    document.addEventListener("focusin", dismiss);
+    document.addEventListener("keydown", onEscape);
+    return () => {
+      desktop.removeEventListener("change", closeMenu);
+      document.removeEventListener("pointerdown", dismiss);
+      document.removeEventListener("focusin", dismiss);
+      document.removeEventListener("keydown", onEscape);
+    };
   }, [menuOpen]);
 
   return (
@@ -96,7 +91,7 @@ export function GlobalAffordances() {
         <div className="scroll-progress-bar" ref={progressRef} />
       </div>
 
-      <header className="site-header">
+      <header ref={headerRef} className="site-header">
         <a className="site-wordmark" href="#inicio" aria-label={text.a11y.goHome} onClick={closeMenu}>
           <Sigil size={54} /><span aria-hidden="true">r</span>
         </a>
@@ -128,10 +123,11 @@ export function GlobalAffordances() {
           >
             <span>{isEnglish ? "PT" : "EN"}</span>
           </button>
-          <a className="site-contact" href="#contato">
+          <a className="site-contact" href="#contato" onClick={closeMenu}>
             {text.nav.contact}
           </a>
           <button
+            ref={menuButton}
             className="site-menu-toggle"
             type="button"
             onClick={() => setMenuOpen((current) => !current)}

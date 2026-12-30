@@ -51,8 +51,8 @@ body .site-contact:hover, .work-link:hover { background:white; color:#070707 }
 .cover-foot { display:flex; align-items:center; justify-content:space-between; padding:19px 0 23px; border-top:1px solid #ffffff30; color:#ccc; font:12px var(--mono) }
 .cover-foot > a { display:flex; align-items:center; gap:10px; font:inherit }
 .cover-foot > a svg { font-size:17px }
-.cover .cover-social { display:flex; gap:22px; margin:0 }
-.cover .cover-social a { color:white; width:22px; height:24px; padding:0; border:none; background:none }
+.cover .cover-social { display:flex; gap:12px; margin-left:-6px }
+.cover .cover-social a { color:white; width:34px; height:34px; padding:0; border:none; background:none }
 .cover .cover-social svg { width:19px; height:19px }
 .cover .cover-social a:last-child { display:none }
 @media (max-width:850px) {
@@ -90,6 +90,7 @@ body .site-contact:hover, .work-link:hover { background:white; color:#070707 }
 }
 .cover-copy p {font-family:var(--tech); letter-spacing:.04em}
 .cover .work-link {font-family:var(--mono); background:#eee; color:#080808; clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%)}
+.cover .work-link:focus-visible {outline:2px solid #080808; outline-offset:-5px}
 .cover .work-link:hover {background:#bcbcbc; text-decoration:none}
 .profile,.toolset,.archive,.path,.contact {padding:clamp(48px,6.3vw,112px) var(--edge); position:relative; isolation:isolate}
 .profile,.archive {background:#e7e7e7; color:#101010}
@@ -197,7 +198,7 @@ body .site-contact:hover, .work-link:hover { background:white; color:#070707 }
 .folio-subtitle {font:500 clamp(16px,1.35vw,22px)/1.26 var(--tech)}
 .tag-list {font:12px var(--mono); gap:8px 12px}
 .tag-list li::before {content:"/ "; opacity:.55}
-.folio-code {display:inline-flex; align-items:center; gap:12px; margin-top:25px; border-bottom:1px solid; padding-bottom:7px; font:14px var(--mono)}
+.folio-code {display:inline-flex; min-height:36px; align-items:center; gap:12px; margin-top:25px; border-bottom:1px solid; padding-bottom:7px; font:14px var(--mono)}
 .folio-code:hover {text-decoration:none; opacity:.65}
 .history {display:grid; grid-template-columns:34% 1fr; gap:7%; margin-top:6vw}
 .history-index {position:sticky; top:120px; align-self:start; text-align:center}
@@ -311,11 +312,11 @@ html[data-effects="off"] .folio-page {position:relative; top:auto}
 @media (max-width:420px) {
   .contact .chapter h2 {font-size:7.25vw}
 
-  .site-actions button {width:32px}
+  .site-actions button {width:40px}
   .cover h1 {letter-spacing:-.035em}
 }
 @media (max-width:680px) {
-  .scroll-top {right:3px; width:32px; height:32px}
+  .scroll-top {right:7px; width:40px; height:40px}
 }
 
 /* Frosted project folder */
