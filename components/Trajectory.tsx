@@ -3,10 +3,8 @@
 import { education } from "@/data/education";
 import { experiences } from "@/data/experiences";
 import { copy, educationEn, experiencesEn } from "@/data/translations";
-import { LaurelFlourish, ScholarMark, OrbitEmblem } from "./Ornaments";
+import { Chapter } from "./Engraving";
 import { Reveal } from "./Reveal";
-import { SectionIndex } from "./SectionIndex";
-import { TagList } from "./TagList";
 import { useLanguage } from "./LanguageProvider";
 
 export function Trajectory() {
@@ -14,72 +12,31 @@ export function Trajectory() {
   const text = copy[locale].trajectory;
   const entries = isEnglish ? experiencesEn : experiences;
   const studies = isEnglish ? educationEn : education;
-
   return (
-    <section className="chronicles paper-section" id="trajetoria" aria-labelledby="chronicles-title">
-      <div className="chronicles-container">
-        <Reveal className="editorial-heading editorial-heading-dark">
-          <OrbitEmblem className="trajectory-emblem" />
-          <SectionIndex numeral="V" />
-          <h2 id="chronicles-title">{text.title}</h2>
-          <LaurelFlourish className="laurel-flourish" />
-        </Reveal>
-
-        <div className="chronicle-line">
-          <ol className="chronicle-list">
-            {entries.map((experience, index) => (
-              <li key={`${experience.title}-${experience.period}`}>
-                <Reveal delay={Math.min(index * 0.04, 0.12)}>
-                  <article className="chronicle-entry">
-                    <header>
-                      <h3>{experience.company}</h3>
-                      <time>{experience.period}</time>
-                    </header>
-                    {experience.company ? (
-                      <p className="chronicle-company">{experience.title}</p>
-                    ) : null}
-                    <ul className="chronicle-bullets">
-                      {experience.bullets.map((bullet) => (
-                        <li key={bullet}>{bullet}</li>
-                      ))}
-                    </ul>
-                    {experience.tags?.length ? <TagList tags={experience.tags} /> : null}
-                    <span className="chronicle-diamond" aria-hidden="true" />
-                  </article>
+    <section className="path" id="trajetoria" aria-labelledby="path-title">
+      <Chapter index="04" title={isEnglish ? "My path" : "Trajetória"} id="path-title"/>
+      {[
+        {title:text.title, rows:entries.map(e=>({...e, name:e.company, role:e.title, note:""}))},
+        {title:text.educationTitle, rows:studies.map(e=>({...e, name:e.degree, role:e.institution}))}
+      ].map(({title,rows})=>(
+        <div className="history" key={title}>
+          <div className="history-index">
+            <h3>{title}</h3>
+          </div>
+          <ol>
+            {rows.map(row => (
+              <li key={row.name}>
+                <Reveal>
+                  <span>{row.period}{row.note && <> · {row.note}</>}</span>
+                  <h4>{row.name}</h4>
+                  <strong>{row.role}</strong>
+                  {row.bullets.map(line=><p key={line}>{line}</p>)}
                 </Reveal>
               </li>
             ))}
           </ol>
         </div>
-
-        <div className="education-block" aria-labelledby="education-title">
-          <Reveal className="education-intro">
-            <ScholarMark className="education-mark" />
-            <p className="eyebrow">{text.educationEyebrow}</p>
-            <h3 id="education-title">{text.educationTitle}</h3>
-          </Reveal>
-
-          <div className="education-grid">
-            {studies.map((study, index) => (
-              <Reveal delay={Math.min(index * 0.08, 0.2)} key={study.institution}>
-                <article className="education-card">
-                  <header>
-                    <p className="education-degree">{study.degree}</p>
-                    <time>{study.period}</time>
-                  </header>
-                  <p className="education-institution">{study.institution}</p>
-                  {study.note ? <span className="education-note">{study.note}</span> : null}
-                  <ul>
-                    {study.bullets.map((bullet) => (
-                      <li key={bullet}>{bullet}</li>
-                    ))}
-                  </ul>
-                </article>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </div>
+      ))}
     </section>
   );
 }

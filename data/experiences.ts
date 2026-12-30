@@ -2,36 +2,30 @@ import type { Experience } from "@/types/portfolio";
 
 export const experiences: readonly Experience[] = [
   {
-    title: "Estágio de Férias — IA e Ciência de Dados",
-    company: "Banco Safra",
-    period: "JUL 2026 — AGO 2026",
-    bullets: [
-      "Aprimoramento de dois ecossistemas com mais de 18 agentes de IA cada, utilizados em fluxos de pesquisa, investigação, validação patrimonial e recuperação de crédito.",
-      "Análise de uso e identificação de gargalos de confiabilidade e perda de contexto, com refinamento de prompts, travas de segurança e otimização de memória.",
-      "Refinamento do armazenamento de históricos de conversa com foco em escalabilidade, reduzindo em 40% o tamanho dos arquivos sem perda de informações essenciais.",
-    ],
-    tags: ["IA", "LLMs", "Python", "Prompt Engineering"],
+    "company": "Banco Safra",
+    "title": "Estágio de férias em IA e ciência de dados",
+    "period": "Jul – Ago 2026",
+    "bullets": [
+      "Trabalhei com agentes de IA que ajudam a equipe jurídica a pesquisar e verificar informações. Investiguei em que momento os agentes perdiam o contexto e ajustei como guardavam o histórico das conversas.",
+      "Os arquivos de histórico ficaram 40% menores, preservando as informações essenciais."
+    ]
   },
   {
-    title: "Estágio de Férias — Supply Chain e Automação",
-    company: "Compra Agora (Unilever)",
-    period: "JAN 2026 — FEV 2026",
-    bullets: [
-      "Desenvolvimento de uma torre de controle logística para monitoramento de avarias e devoluções, integrada a um chatbot no WhatsApp.",
-      "Fluxos automatizados em n8n e regras de negócio em JavaScript, com SQL e Databricks para gerenciamento de estados, SLAs e escalonamento de ocorrências críticas.",
-      "Eliminação da triagem manual e aumento de 60% na velocidade da comunicação entre motoristas e a central de operações.",
-    ],
-    tags: ["n8n", "JavaScript", "SQL", "Databricks"],
+    "company": "Compra Agora · Unilever",
+    "title": "Estágio de férias em automação logística",
+    "period": "Jan – Fev 2026",
+    "bullets": [
+      "Quando uma entrega chegava com avarias ou precisava voltar, o motorista dependia da central para encaminhar o caso. Criei um fluxo pelo WhatsApp que classificava cada ocorrência e avisava a equipe responsável.",
+      "A comunicação entre os motoristas e a central ficou 60% mais rápida."
+    ]
   },
   {
-    title: "Vice-Presidente",
-    company: "Inteli Júnior",
-    period: "DEZ 2025 — PRESENTE",
-    bullets: [
-      "Vice-presidência de empresa júnior com mais de 60 membros, coordenando Tecnologia, Negócios, Pessoas e entregas para clientes.",
-      "Planejamento estratégico, governança, métricas e gestão de projetos de tecnologia — 201,6% da meta anual e faturamento de R$ 128 mil em três meses.",
-      "Anteriormente Engenheira de Software (fev–dez 2025), desenvolvendo plataformas web full stack com React.js e JavaScript.",
-    ],
-    tags: ["Gestão", "React.js", "JavaScript"],
-  },
-] as const;
+    "company": "Inteli Júnior",
+    "title": "De desenvolvedora a vice-presidente",
+    "period": "Desde Fev 2025",
+    "bullets": [
+      "Comecei desenvolvendo aplicações web para clientes de uma empresa de tecnologia gerida por estudantes. Na vice-presidência, passei a coordenar as diretorias e acompanhar as entregas de uma equipe de mais de 60 pessoas.",
+      "Em três meses, a equipe faturou mais de R$ 125 mil e superou o dobro da meta anual."
+    ]
+  }
+];

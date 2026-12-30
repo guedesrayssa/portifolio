@@ -4,7 +4,7 @@ import { copy } from "@/data/translations";
 import { useLanguage } from "./LanguageProvider";
 import { site } from "@/data/site";
 import { SocialLinks } from "./SocialLinks";
-import { MementoSkull } from "./Ornaments";
+import { Sigil } from "./Engraving";
 
 export function Footer() {
   const { locale } = useLanguage();
@@ -14,7 +14,7 @@ export function Footer() {
     <footer className="footer dark-section">
 
       <div className="footer-inner">
-        <div className="footer-signature"><MementoSkull className="footer-skull" />{site.name}</div>
+        <div className="footer-signature"><Sigil size={54} />{site.name}</div>
 
         <SocialLinks className="footer-socials" />
 

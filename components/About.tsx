@@ -4,56 +4,27 @@ import Image from "next/image";
 import { copy } from "@/data/translations";
 import { useLanguage } from "./LanguageProvider";
 import { Reveal } from "./Reveal";
-import { LaurelFlourish } from "./Ornaments";
-import { SectionIndex } from "./SectionIndex";
-import { SocialLinks } from "./SocialLinks";
+import { Chapter } from "./Engraving";
 
 export function About() {
   const { locale } = useLanguage();
   const text = copy[locale].about;
-
   return (
-    <section className="about paper-section" id="sobre" aria-labelledby="about-title">
-      <div className="about-shell">
-        <Reveal className="about-portrait-column" direction="right">
-          <figure className="about-portrait-figure">
-            <div className="about-portrait-frame">
-              <Image
-                className="about-portrait"
-                src="/ray.jpg"
-                alt={text.portraitAlt}
-                fill
-                sizes="(max-width: 899px) 82vw, 430px"
-              />
-            </div>
-            <figcaption className="about-portrait-caption">
-              {text.portraitCaptionName}
-            </figcaption>
-          </figure>
-        </Reveal>
+    <section className="profile" id="sobre" aria-labelledby="about-title">
+      <Chapter index="01" title={text.title} id="about-title" />
+      <div className="portrait-spread">
+        <figure>
 
-        <Reveal className="about-copy" delay={0.12}>
-          <SectionIndex numeral="I" />
-          <h2 id="about-title">{text.title}</h2>
-          <div className="about-rule" aria-hidden="true"><i /></div>
+          <div className="portrait">
+            <Image src="/rayssa.webp" alt={text.portraitAlt} fill sizes="(max-width: 760px) 74vw, 34vw" />
+          </div>
+          <figcaption>{text.portraitCaptionName}<span>{text.location}</span></figcaption>
+        </figure>
+        <Reveal className="bio">
+          <p>{text.lead}</p>
           <p>{text.bodyPrimary}</p>
           <p>{text.bodySecondary}</p>
-          <dl className="about-facts">
-            <div>
-              <dt>{text.educationLabel}</dt>
-              <dd>{text.education}</dd>
-            </div>
-            <div>
-              <dt>{text.focusLabel}</dt>
-              <dd>{text.focus}</dd>
-            </div>
-            <div>
-              <dt>{text.locationLabel}</dt>
-              <dd>{text.location}</dd>
-            </div>
-          </dl>
-          <SocialLinks className="about-socials" />
-          <LaurelFlourish className="laurel-flourish laurel-flourish-start" />
+          <div className="signature" aria-hidden />
         </Reveal>
       </div>
     </section>
